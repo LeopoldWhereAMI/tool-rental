@@ -3,12 +3,15 @@
 import { useState, useEffect } from "react";
 import Editor from "@monaco-editor/react";
 import styles from "./ContractSample.module.css";
+import { toast } from "sonner";
+
+type Message = { type: "success" | "error"; text: string } | null;
 
 export default function ContractEditorPage() {
   const [htmlContent, setHtmlContent] = useState<string>("");
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<Message>(null);
 
   useEffect(() => {
     fetch("/api/contract-template")
@@ -22,54 +25,80 @@ export default function ContractEditorPage() {
       .finally(() => setIsLoading(false));
   }, []);
 
-  const handleSave = async () => {
-    setIsSaving(true);
-    setMessage("");
-    try {
-      const res = await fetch("/api/contract-template", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ html_content: htmlContent }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setMessage("✅ Шаблон успешно сохранен!");
-      } else {
-        setMessage("❌ Ошибка: " + data.error);
-      }
-    } catch (error) {
-      console.error(error);
-      setMessage("❌ Ошибка сети");
-    } finally {
-      setIsSaving(false);
-    }
+  const handleSave = () => {
+    toast("Сохранить текущий шаблон договора?", {
+      action: {
+        label: "Сохранить",
+        onClick: async () => {
+          setIsSaving(true);
+          setMessage(null);
+
+          try {
+            const res = await fetch("/api/contract-template", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ html_content: htmlContent }),
+            });
+            const data = await res.json();
+
+            if (data.success) {
+              toast.success("Шаблон успешно сохранён");
+            } else {
+              toast.error(`Ошибка: ${data.error}`);
+            }
+          } catch (err) {
+            console.error(err);
+            toast.error("Ошибка сети");
+          } finally {
+            setIsSaving(false);
+          }
+        },
+      },
+      cancel: {
+        label: "Отмена",
+        onClick: () => {},
+      },
+    });
   };
 
-  const handleRestore = async () => {
-    if (!confirm("Вы уверены, что хотите откатиться к предыдущей версии?"))
-      return;
+  const handleRestore = () => {
+    toast("Откатить шаблон к предыдущей версии?", {
+      action: {
+        label: "Откатить",
+        onClick: async () => {
+          setIsSaving(true);
+          setMessage(null);
 
-    setIsSaving(true);
-    setMessage("");
-    try {
-      const res = await fetch("/api/contract-template", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "restore" }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setMessage("✅ Шаблон восстановлен! Обновляю страницу...");
-        window.location.reload();
-      } else {
-        setMessage("❌ Ошибка: " + data.error);
-      }
-    } catch (error) {
-      console.error(error);
-      setMessage("❌ Ошибка сети");
-    } finally {
-      setIsSaving(false);
-    }
+          try {
+            const res = await fetch("/api/contract-template", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "restore" }),
+            });
+            const data = await res.json();
+
+            if (data.success) {
+              setMessage({
+                type: "success",
+                text: "Шаблон восстановлен! Обновляю страницу...",
+              });
+              window.location.reload();
+            } else {
+              setMessage({ type: "error", text: `Ошибка: ${data.error}` });
+            }
+          } catch (err) {
+            console.error(err);
+            setMessage({ type: "error", text: "Ошибка сети" });
+          } finally {
+            setIsSaving(false);
+          }
+        },
+      },
+      cancel: {
+        label: "Отмена",
+        onClick: () => {},
+      },
+    });
   };
 
   if (isLoading) return <div className="p-8">Загрузка редактора...</div>;
@@ -85,9 +114,13 @@ export default function ContractEditorPage() {
         <div className={styles.actions}>
           {message && (
             <span
-              className={`${styles.message} ${message.includes("✅") ? styles.messageSuccess : styles.messageError}`}
+              className={`${styles.message} ${
+                message.type === "success"
+                  ? styles.messageSuccess
+                  : styles.messageError
+              }`}
             >
-              {message}
+              {message.text}
             </span>
           )}
 

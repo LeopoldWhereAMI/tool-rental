@@ -138,6 +138,7 @@ const RentalContract = ({ items, orderData, onReady }: Props) => {
 
   const compiledHtml = useMemo(() => {
     if (!templateHtml) return "";
+
     try {
       const template = Handlebars.compile(templateHtml);
       return template(context);

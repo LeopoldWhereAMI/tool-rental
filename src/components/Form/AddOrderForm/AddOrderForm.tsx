@@ -24,8 +24,8 @@ import { onOrderCompleted } from "@/helpers/financeIntegration";
 import { PrintLoadingOverlay } from "@/components/ui/PrintLoadingOverlay/PrintLoadingOverlay";
 import { getClientDisplayName } from "@/helpers/clientUtils";
 import { upsertPassport } from "@/services/passportService";
-import styles from "./AddOrderForm.module.css";
 import PriceAdjustmentSection from "./components/PriceAdjustmentSection/PriceAdjustmentSection";
+import styles from "./AddOrderForm.module.css";
 
 export default function AddOrderForm() {
   const { inventory, inventoryMap, clients } = useInventoryAndClients();
