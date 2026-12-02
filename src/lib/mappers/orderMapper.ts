@@ -7,6 +7,18 @@ import {
   CreateOrderParams,
 } from "@/types";
 
+export function calculateDaysCount(
+  startDate: string | Date,
+  endDate: string | Date,
+): number {
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+  const days = Math.ceil(
+    (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24),
+  );
+  return days || 1;
+}
+
 export function mapOrderToPrintBundle(
   formData: OrderInput,
   inventoryMap: InventoryMap,
@@ -14,11 +26,7 @@ export function mapOrderToPrintBundle(
   totalPrice: number,
 ): OrderPrintBundle {
   const contractItems: ContractItem[] = formData.items.map((item, index) => {
-    const startDate = new Date(item.start_date);
-    const endDate = new Date(item.end_date);
-    const daysCount = Math.ceil(
-      (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24),
-    );
+    const daysCount = calculateDaysCount(item.start_date, item.end_date);
 
     // КАСТОМНАЯ ПОЗИЦИЯ
     if (item.custom_name && item.custom_price !== undefined) {
@@ -104,10 +112,7 @@ export function prepareOrderPayload(
 ): CreateOrderParams {
   const items: CreateOrderParams["items"] = formData.items.map(
     (item, index) => {
-      const s = new Date(item.start_date);
-      const e = new Date(item.end_date);
-      const days =
-        Math.ceil((e.getTime() - s.getTime()) / (1000 * 60 * 60 * 24)) || 1;
+      const daysCount = calculateDaysCount(item.start_date, item.end_date);
 
       // Кастомная позиция
       if (item.custom_name && item.custom_price !== undefined) {
@@ -118,7 +123,7 @@ export function prepareOrderPayload(
           end_date: item.end_date,
           is_custom: true,
           custom_name: item.custom_name,
-          total_price: item.custom_price * days, // ← добавлено
+          total_price: item.custom_price * daysCount,
         };
       }
 
@@ -133,23 +138,20 @@ export function prepareOrderPayload(
         daily_price: inventory.daily_price,
         start_date: item.start_date,
         end_date: item.end_date,
-        total_price: inventory.daily_price * days, // ← добавлено
+        total_price: inventory.daily_price * daysCount, // ← добавлено
       };
     },
   );
 
   const rentalTotal = formData.items.reduce((sum, item) => {
-    const s = new Date(item.start_date);
-    const e = new Date(item.end_date);
-    const days =
-      Math.ceil((e.getTime() - s.getTime()) / (1000 * 60 * 60 * 24)) || 1;
+    const daysCount = calculateDaysCount(item.start_date, item.end_date);
 
     if (item.custom_name && item.custom_price !== undefined) {
-      return sum + item.custom_price * days;
+      return sum + item.custom_price * daysCount;
     }
 
     const inv = inventoryMap[item.inventory_id!];
-    return sum + (inv?.daily_price || 0) * days;
+    return sum + (inv?.daily_price || 0) * daysCount;
   }, 0);
 
   const priceAdjustment = formData.price_adjustment || 0;
@@ -162,8 +164,6 @@ export function prepareOrderPayload(
     security_deposit: formData.security_deposit || null,
   };
 }
-
-// mapOrderDetailsToPrint — для существующих заказов
 
 function nullToUndefined<T>(value: T | null | undefined): T | undefined {
   return value === null ? undefined : value;
