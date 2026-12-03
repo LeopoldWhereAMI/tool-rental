@@ -67,10 +67,15 @@ export default function InventoryCard({
         </div>
 
         <div className={styles.cardActions}>
-          <Link href={`/inventory/${item.id}`} className={styles.cardViewBtn}>
+          <Link
+            title="Открыть"
+            href={`/inventory/${item.id}`}
+            className={styles.cardViewBtn}
+          >
             <Eye size={18} />
           </Link>
           <button
+            title="Меню"
             data-menu-trigger={item.id}
             className={styles.cardMenuBtn}
             onClick={(e) => toggleMenu(e, item.id)}

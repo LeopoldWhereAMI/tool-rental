@@ -11,12 +11,14 @@ export default function ViewToggle({ viewMode, setViewMode }: ViewToggleProps) {
   return (
     <div className={styles.viewToggle}>
       <button
+        title="Таблица"
         onClick={() => setViewMode("table")}
         className={viewMode === "table" ? styles.activeToggle : ""}
       >
         <TableIcon size={18} />
       </button>
       <button
+        title="Карточки"
         onClick={() => setViewMode("cards")}
         className={viewMode === "cards" ? styles.activeToggle : ""}
       >

@@ -85,10 +85,15 @@ export default function ClientCard({
         </div>
 
         <div className={styles.cardActions}>
-          <Link href={`/clients/${client.id}`} className={styles.cardViewBtn}>
+          <Link
+            title="Открыть"
+            href={`/clients/${client.id}`}
+            className={styles.cardViewBtn}
+          >
             <Eye size={18} />
           </Link>
           <button
+            title="Меню"
             data-menu-trigger={client.id}
             className={styles.cardMenuBtn}
             onClick={(e) => onToggleMenu(e, client.id)}
