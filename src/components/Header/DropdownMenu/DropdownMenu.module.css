@@ -36,6 +36,7 @@
 }
 
 .profileLink {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -43,6 +44,7 @@
 }
 
 .dropdownItemLogout {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 12px;
