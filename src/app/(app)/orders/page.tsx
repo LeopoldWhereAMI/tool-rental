@@ -27,6 +27,7 @@ import { onOrderRefunded } from "@/helpers/financeIntegration";
 import { useAdaptiveView } from "@/hooks/useAdaptiveView";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import { useSearchStore } from "@/app/store/store";
+import ChristmasIcon from "@/components/ui/Christmas/ChristmasIcon";
 
 export default function OrdersListPage() {
   const [orders, setOrders] = useState<OrderUI[]>([]);
@@ -172,7 +173,9 @@ export default function OrdersListPage() {
     <div className={`${styles.container} ${styles.fadeIn}`}>
       <div className={styles.header}>
         <div>
-          <h1 className={styles.title}>Заказы и бронирования</h1>
+          <h1 className={styles.title}>
+            Заказы и бронирования <ChristmasIcon icon="🎁" />
+          </h1>
           <span className={styles.subtitle}>
             Управляйте новыми заявками, контролируйте сроки и статус оплаты.
           </span>

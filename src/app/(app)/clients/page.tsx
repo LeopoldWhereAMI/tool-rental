@@ -23,6 +23,7 @@ import { useFinanceData } from "@/hooks/useFinanceData";
 import styles from "./page.module.css";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import { useSearchStore } from "@/app/store/store";
+import ChristmasIcon from "@/components/ui/Christmas/ChristmasIcon";
 
 export default function ClientsPage() {
   const { openMenuId, anchor, toggleMenu, closeMenu } = useMenuAnchor();
@@ -90,7 +91,9 @@ export default function ClientsPage() {
     <div className={`${styles.pageContainer} ${styles.fadeIn}`}>
       <header className={styles.header}>
         <div className={styles.titleBlock}>
-          <h1 className={styles.title}>Клиенты</h1>
+          <h1 className={styles.title}>
+            Клиенты <ChristmasIcon icon="🎅" />
+          </h1>
           <p className={styles.subtitle}>
             Управление базой арендаторов, историей и уровнями лояльности.
           </p>

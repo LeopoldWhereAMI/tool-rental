@@ -1,0 +1,25 @@
+.icon {
+  display: inline-block;
+  margin-left: 9px;
+  font-size: 19px;
+  line-height: 1;
+  vertical-align: 2px;
+  animation: icon-sparkle 2.5s ease-in-out infinite;
+}
+
+@keyframes icon-sparkle {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    animation: none;
+  }
+}

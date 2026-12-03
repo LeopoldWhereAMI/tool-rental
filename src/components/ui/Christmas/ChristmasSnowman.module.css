@@ -1,0 +1,42 @@
+.snowman {
+  position: fixed;
+  right: 24px;
+  bottom: 20px;
+  width: 90px;
+  z-index: 900;
+  pointer-events: none;
+  animation: snowman-sway 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.snowman svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
+}
+
+@keyframes snowman-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .snowman {
+    width: 65px;
+    right: 12px;
+    bottom: 75px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowman {
+    animation: none;
+  }
+}

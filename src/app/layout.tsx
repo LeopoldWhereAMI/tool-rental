@@ -4,6 +4,7 @@ import "@/styles/globals.css";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/ThemeProvider/ThemeProvider";
 import { AuthProvider } from "@/providers/AuthProvider";
+import { ChristmasProvider } from "@/components/ui/Christmas/ChristmasProvider";
 
 export const metadata: Metadata = {
   title: "Главная страница",
@@ -18,15 +19,17 @@ export default function RootLayout({
       <body className="root-body">
         <AuthProvider>
           <ThemeProvider>
-            <Toaster
-              position="top-right"
-              offset="16px"
-              gap={8}
-              expand={false}
-              richColors
-              closeButton
-            />
-            {children}
+            <ChristmasProvider>
+              <Toaster
+                position="top-right"
+                offset="16px"
+                gap={8}
+                expand={false}
+                richColors
+                closeButton
+              />
+              {children}
+            </ChristmasProvider>
           </ThemeProvider>
         </AuthProvider>
       </body>

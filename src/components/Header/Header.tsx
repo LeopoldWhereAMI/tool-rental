@@ -9,6 +9,7 @@ import Logo from "../ui/Logo/Logo";
 import dynamic from "next/dynamic";
 import DropdownMenu from "./DropdownMenu/DropdownMenu";
 import { useSession, signOut } from "next-auth/react";
+import ChristmasToggle from "../ui/Christmas/ChristmasToggle";
 import styles from "./Header.module.css";
 
 const ThemeToggle = dynamic(() => import("../ui/ThemeToggle/ThemeToggle"), {
@@ -110,7 +111,7 @@ export default function Header() {
 
         <div className={styles.rightSection}>
           <ThemeToggle />
-
+          <ChristmasToggle />
           <div className={styles.divider}></div>
 
           <div className={styles.profileSection} ref={dropdownRef}>

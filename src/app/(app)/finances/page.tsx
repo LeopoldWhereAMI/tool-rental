@@ -11,6 +11,7 @@ import FinanceActionForm from "./components/FinanceActionForm";
 import CancelTransactionModal from "@/components/ui/MyModal/CancelTransactionModal";
 import YearlyStatCard from "./components/YearlyStatCard";
 import { useFinanceData } from "@/hooks/useFinanceData";
+import ChristmasIcon from "@/components/ui/Christmas/ChristmasIcon";
 
 const ITEMS_PER_PAGE = 4;
 
@@ -54,7 +55,9 @@ export default function FinancePage() {
   return (
     <div className={`${styles.pageContainer} ${styles.fadeIn}`}>
       <div className={styles.header}>
-        <h1 className={styles.title}>Управление финансами</h1>
+        <h1 className={styles.title}>
+          Управление финансами <ChristmasIcon icon="🪙" />
+        </h1>
       </div>
 
       <>

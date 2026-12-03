@@ -23,6 +23,7 @@ import usePagination from "@/hooks/usePagination";
 import PaginationControls from "@/components/ui/PaginationControls/PaginationControls";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import { useSearchStore } from "@/app/store/store";
+import ChristmasIcon from "@/components/ui/Christmas/ChristmasIcon";
 
 export default function InventoryPage() {
   const { query, setQuery } = useSearchStore();
@@ -62,7 +63,9 @@ export default function InventoryPage() {
     <div className={`${styles.container} ${styles.fadeIn}`}>
       <div className={styles.header}>
         <div>
-          <h1 className={styles.title}>Управление инвентарем</h1>
+          <h1 className={styles.title}>
+            Управление инвентарем <ChristmasIcon icon="🧰" />
+          </h1>
           <span className={styles.subtitle}>
             Управляйте оборудованием и отслеживайте его состояние.
           </span>
