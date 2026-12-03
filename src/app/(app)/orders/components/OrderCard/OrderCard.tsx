@@ -56,15 +56,10 @@ export default function OrderCard({
         </div>
 
         <div className={styles.cardActions}>
-          <Link
-            title="Открыть"
-            href={`/orders/${order.id}`}
-            className={styles.cardViewBtn}
-          >
+          <Link href={`/orders/${order.id}`} className={styles.cardViewBtn}>
             <Eye size={18} />
           </Link>
           <button
-            title="Меню"
             data-menu-trigger={order.id}
             className={styles.cardMenuBtn}
             onClick={(e) => onToggleMenu(e, order.id)}

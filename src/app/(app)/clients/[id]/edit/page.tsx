@@ -74,20 +74,14 @@ export default function EditClientPage() {
   useEffect(() => {
     if (!id) return;
 
-    let cancelled = false;
-
     async function loadClient() {
       try {
         const client = await getClientById(id as string);
-
-        if (cancelled) return;
 
         let passport = null;
 
         if (client.client_type === "individual") {
           passport = await getPassport(client.id);
-
-          if (cancelled) return;
         }
 
         reset({
@@ -111,22 +105,14 @@ export default function EditClientPage() {
           registration_address: passport?.registration_address || "",
         });
       } catch (error) {
-        if (cancelled) return;
-
         console.error("Ошибка загрузки клиента:", error);
         toast.error("Не удалось загрузить клиента");
       } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
+        setLoading(false);
       }
     }
 
     loadClient();
-
-    return () => {
-      cancelled = true;
-    };
   }, [id, reset]);
 
   const onSubmit: SubmitHandler<ClientFormInput> = async (data) => {

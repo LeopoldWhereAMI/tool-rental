@@ -29,6 +29,7 @@ export default function OrdersTable({
     return (
       <div className={styles.tableContainer}>
         <div className={styles.wrapper}>
+          {/* временно */}
           <div className={styles.loading}>
             <Spinner size={22} />
           </div>
