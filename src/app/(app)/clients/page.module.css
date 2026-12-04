@@ -216,14 +216,14 @@
   gap: 12px;
 }
 
-.avatarWrapper {
+/* .avatarWrapper {
   position: relative;
   width: 40px;
   height: 40px;
   border-radius: 9999px;
   border: 2px solid var(--border);
   overflow: hidden;
-}
+} */
 
 .nameHeaderWrapper {
   display: flex;
@@ -395,11 +395,6 @@
   background-color: rgba(245, 158, 11, 0.05);
 }
 
-.avatarBlocked {
-  border-color: rgba(43, 91, 238, 0.08) !important;
-  filter: grayscale(0.7) brightness(0.85);
-}
-
 .blacklistAlert {
   color: #f97316;
   flex-shrink: 0;
@@ -410,7 +405,6 @@
 }
 
 .card {
-  /* background: var(--surface); */
   background-color: var(--card-color);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -456,23 +450,6 @@
   gap: 12px;
   flex: 1;
   min-width: 0;
-}
-
-.cardAvatarWrapper {
-  width: 48px;
-  height: 48px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-}
-
-.cardAvatarBlocked {
-  opacity: 0.5;
 }
 
 .cardAvatarImage {
@@ -731,20 +708,9 @@
   }
 
   .card:hover {
-    /* background: var(--card-hover-bg); */
-    /* border-color: var(--primary); */
     box-shadow: 0 12px 24px var(--card-hover-shadow);
     transform: translateY(-4px);
   }
-
-  .card:hover .cardAvatarWrapper {
-    transform: scale(1.05);
-    transition: all 0.3s ease;
-  }
-
-  /* .card:hover .cardItemName {
-    color: #60a5fa;
-  } */
 
   .card:hover .cardContactPhone {
     color: #60a5fa;
@@ -909,7 +875,4 @@
     font-size: 11px;
     padding: 4px 8px;
   }
-}
-
-@media (max-width: 360px) {
 }

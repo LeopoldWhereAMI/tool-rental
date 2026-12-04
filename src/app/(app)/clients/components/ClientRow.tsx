@@ -9,9 +9,9 @@ import {
 import ActionsMenu from "@/components/ui/ActionsMenu/ActionsMenu";
 import { ClientWithOrders } from "@/types";
 import Link from "next/link";
-import Image from "next/image";
 import { getLoyaltyInfo, getOrderPlural } from "@/helpers";
 import { getClientDisplayName } from "@/helpers/clientUtils";
+import ClientAvatar from "./ClientAvatar/ClientAvatar";
 import styles from "../page.module.css";
 
 interface ClientRowProps {
@@ -31,7 +31,6 @@ export default function ClientRow({
   onDelete,
   anchor,
 }: ClientRowProps) {
-  const avatarUrl = `https://api.dicebear.com/9.x/croodles/png/seed=${client.id}`;
   const isBlocked = client.is_blacklisted;
   const totalOrders = client.orders?.length || 0;
   const activeOrdersCount =
@@ -46,20 +45,11 @@ export default function ClientRow({
     <tr className={`${styles.row} ${isBlocked ? styles.rowBlacklisted : ""}`}>
       <td>
         <div className={styles.nameCell}>
-          <div
-            className={`${styles.avatarWrapper} ${
-              isBlocked ? styles.avatarBlocked : ""
-            }`}
-          >
-            <Image
-              src={avatarUrl}
-              alt="avatar"
-              width={40}
-              height={40}
-              className={styles.avatarImage}
-              // unoptimized
-            />
-          </div>
+          <ClientAvatar
+            clientId={client.id}
+            variant="table"
+            blocked={isBlocked}
+          />
           <div className={styles.nameInfo}>
             <div className={styles.nameHeaderWrapper}>
               {isBlocked && (
