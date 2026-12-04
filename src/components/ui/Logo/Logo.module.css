@@ -21,6 +21,11 @@
   font-weight: 800;
 }
 
+.brandApp {
+  position: relative;
+  display: inline-block;
+}
+
 @media (max-width: 1150px) {
   .brandName {
     display: none;

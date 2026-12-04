@@ -1,6 +1,6 @@
 "use client";
 
-import { useChristmas } from "./ChristmasProvider";
+import { useChristmas } from "../ChristmasProvider";
 import styles from "./ChristmasIcon.module.css";
 
 type ChristmasIconProps = {

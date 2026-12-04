@@ -23,7 +23,7 @@ import { useFinanceData } from "@/hooks/useFinanceData";
 import styles from "./page.module.css";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import { useSearchStore } from "@/app/store/store";
-import ChristmasIcon from "@/components/ui/Christmas/ChristmasIcon";
+import ChristmasIcon from "@/components/ui/Christmas/ChristmasIcon/ChristmasIcon";
 
 export default function ClientsPage() {
   const { openMenuId, anchor, toggleMenu, closeMenu } = useMenuAnchor();

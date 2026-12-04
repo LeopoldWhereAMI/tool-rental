@@ -1,6 +1,6 @@
 "use client";
 
-import { useChristmas } from "./ChristmasProvider";
+import { useChristmas } from "../ChristmasProvider";
 import styles from "./ChristmasSnowman.module.css";
 
 export default function ChristmasSnowman() {

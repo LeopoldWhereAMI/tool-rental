@@ -17,12 +17,13 @@
 }
 
 .toggle:hover {
-  color: var(--text-main);
-  background: var(--bg-hover);
+  color: #22a06b;
+  background: rgba(34, 160, 107, 0.08);
+  border-color: rgba(34, 160, 107, 0.3);
 }
 
 .active {
-  color: #d6a84b;
-  background: rgb(214 168 75 / 10%);
-  border-color: rgb(214 168 75 / 40%);
+  color: #22a06b;
+  background: rgba(34, 160, 107, 0.1);
+  border-color: rgba(34, 160, 107, 0.4);
 }

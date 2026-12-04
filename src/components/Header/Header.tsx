@@ -9,7 +9,7 @@ import Logo from "../ui/Logo/Logo";
 import dynamic from "next/dynamic";
 import DropdownMenu from "./DropdownMenu/DropdownMenu";
 import { useSession, signOut } from "next-auth/react";
-import ChristmasToggle from "../ui/Christmas/ChristmasToggle";
+import ChristmasToggle from "../ui/Christmas/ChristmasToggle/ChristmasToggle";
 import styles from "./Header.module.css";
 
 const ThemeToggle = dynamic(() => import("../ui/ThemeToggle/ThemeToggle"), {

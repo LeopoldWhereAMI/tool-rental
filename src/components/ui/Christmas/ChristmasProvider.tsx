@@ -1,9 +1,9 @@
 "use client";
 
 import { createContext, useContext, useSyncExternalStore } from "react";
-import Snowfall from "./Snowfall";
-import ChristmasLights from "./ChristmasLights";
-import ChristmasSnowman from "./ChristmasSnowman";
+import Snowfall from "./Snowfall/Snowfall";
+import ChristmasLights from "./ChristmasLights/ChristmasLights";
+import ChristmasSnowman from "./ChristmasSnowman/ChristmasSnowman";
 
 type ChristmasContextValue = {
   enabled: boolean;

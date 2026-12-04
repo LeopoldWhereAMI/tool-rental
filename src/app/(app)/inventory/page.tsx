@@ -23,7 +23,7 @@ import usePagination from "@/hooks/usePagination";
 import PaginationControls from "@/components/ui/PaginationControls/PaginationControls";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import { useSearchStore } from "@/app/store/store";
-import ChristmasIcon from "@/components/ui/Christmas/ChristmasIcon";
+import ChristmasIcon from "@/components/ui/Christmas/ChristmasIcon/ChristmasIcon";
 
 export default function InventoryPage() {
   const { query, setQuery } = useSearchStore();

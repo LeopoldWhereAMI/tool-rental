@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./ChristmasLights.module.css";
-import { useChristmas } from "./ChristmasProvider";
+import { useChristmas } from "../ChristmasProvider";
 
 const lights = Array.from({ length: 28 }, (_, index) => ({
   id: index,

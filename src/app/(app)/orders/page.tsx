@@ -27,7 +27,7 @@ import { onOrderRefunded } from "@/helpers/financeIntegration";
 import { useAdaptiveView } from "@/hooks/useAdaptiveView";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import { useSearchStore } from "@/app/store/store";
-import ChristmasIcon from "@/components/ui/Christmas/ChristmasIcon";
+import ChristmasIcon from "@/components/ui/Christmas/ChristmasIcon/ChristmasIcon";
 
 export default function OrdersListPage() {
   const [orders, setOrders] = useState<OrderUI[]>([]);

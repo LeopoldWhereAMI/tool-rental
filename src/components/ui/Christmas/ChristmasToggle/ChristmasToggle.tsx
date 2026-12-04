@@ -1,7 +1,7 @@
 "use client";
 
 import { TreePine } from "lucide-react";
-import { useChristmas } from "./ChristmasProvider";
+import { useChristmas } from "../ChristmasProvider";
 import styles from "./ChristmasToggle.module.css";
 
 export default function ChristmasToggle() {
