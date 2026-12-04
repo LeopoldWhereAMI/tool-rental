@@ -31,6 +31,8 @@ export function useInventoryBookings(inventoryIds: string[]) {
       return;
     }
 
+    let ignore = false;
+
     async function fetchBookings() {
       try {
         const ids = inventoryIdsKey.split(",");
@@ -41,7 +43,7 @@ export function useInventoryBookings(inventoryIds: string[]) {
 
         const result: BookingsApiResponse = await response.json();
 
-        if (!result.success) {
+        if (ignore || !result.success) {
           return;
         }
 
@@ -71,13 +73,21 @@ export function useInventoryBookings(inventoryIds: string[]) {
           };
         });
 
-        setStatuses(map);
+        if (!ignore) {
+          setStatuses(map);
+        }
       } catch (error) {
-        console.error("Ошибка загрузки броней", error);
+        if (!ignore) {
+          console.error("Ошибка загрузки броней", error);
+        }
       }
     }
 
     fetchBookings();
+
+    return () => {
+      ignore = true;
+    };
   }, [inventoryIdsKey]);
 
   return statuses;

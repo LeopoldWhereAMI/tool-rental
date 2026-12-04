@@ -104,6 +104,8 @@ export default function OrderClientSection({
   }, [watchedClientType]);
 
   useEffect(() => {
+    let ignore = false;
+
     const debounceTimer = setTimeout(async () => {
       const cleanInn = (watchedInn || "").trim();
 
@@ -120,6 +122,8 @@ export default function OrderClientSection({
       try {
         const company = await findCompanyByInn(cleanInn);
 
+        if (ignore) return;
+
         if (company) {
           setValue("company_name", company.value);
           setValue("ogrn", company.data.ogrn);
@@ -130,14 +134,21 @@ export default function OrderClientSection({
           resetCompanyFields();
         }
       } catch (error) {
-        console.error(error);
-        toast.error("Не удалось найти компанию по ИНН");
+        if (!ignore) {
+          console.error(error);
+          toast.error("Не удалось найти компанию по ИНН");
+        }
       } finally {
-        setIsSearching(false);
+        if (!ignore) {
+          setIsSearching(false);
+        }
       }
     }, 500);
 
-    return () => clearTimeout(debounceTimer);
+    return () => {
+      ignore = true;
+      clearTimeout(debounceTimer);
+    };
   }, [watchedInn]);
 
   const { foundClients, isExactMatch, normalizePhone } = useFindClient(

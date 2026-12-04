@@ -56,11 +56,17 @@ export default function CreateClientModal({
 
   // Автоматический поиск по ИНН (логика остается в родителе)
   useEffect(() => {
+    let ignore = false;
+
     if (clientType === "legal" && watchedInn?.length === 10) {
       const searchCompany = async () => {
         setIsSearching(true);
+
         try {
           const company = await findCompanyByInn(watchedInn);
+
+          if (ignore) return;
+
           if (company) {
             setValue("company_name", company.value || "");
             setValue("kpp", company.data.kpp || "");
@@ -68,13 +74,21 @@ export default function CreateClientModal({
             setValue("legal_address", company.data.address.value || "");
           }
         } catch (error) {
-          console.error("DaData error:", error);
+          if (!ignore) {
+            console.error("DaData error:", error);
+          }
         } finally {
-          setIsSearching(false);
+          if (!ignore) {
+            setIsSearching(false);
+          }
         }
       };
       searchCompany();
     }
+
+    return () => {
+      ignore = true;
+    };
   }, [watchedInn, clientType, setValue]);
 
   if (!isOpen) return null;

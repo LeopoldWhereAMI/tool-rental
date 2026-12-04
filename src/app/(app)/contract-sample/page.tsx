@@ -14,15 +14,25 @@ export default function ContractEditorPage() {
   const [message, setMessage] = useState<Message>(null);
 
   useEffect(() => {
+    let ignore = false;
+
     fetch("/api/contract-template")
       .then((res) => res.json())
       .then((data) => {
-        if (data.success) {
+        if (!ignore && data.success) {
           setHtmlContent(data.data);
         }
       })
-      .catch((err) => console.error(err))
-      .finally(() => setIsLoading(false));
+      .catch((err) => {
+        if (!ignore) console.error(err);
+      })
+      .finally(() => {
+        if (!ignore) setIsLoading(false);
+      });
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const handleSave = () => {

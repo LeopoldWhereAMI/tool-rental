@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import styles from "./ActionsMenu.module.css";
 import { useInventory } from "@/hooks/useInventory";
 import { updateInventoryStatus } from "@/services/inventoryService";
 import { toast } from "sonner";
 import { useRef, useEffect, useState } from "react";
 import useClickOutside from "@/hooks/useClickOutside";
+import styles from "./ActionsMenu.module.css";
 
 import {
   ExternalLink,

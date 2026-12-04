@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ClipboardList, Wrench, Users, BarChart3 } from "lucide-react";
-import styles from "./MobileNav.module.css";
 import { useEffect, useState } from "react";
+import styles from "./MobileNav.module.css";
 
 const navItems = [
   { href: "/orders", label: "Заказы", icon: ClipboardList },

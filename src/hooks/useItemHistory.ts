@@ -9,6 +9,9 @@ export function useItemHistory(itemId: string) {
   const [isPageLoading, setIsPageLoading] = useState(false);
 
   useEffect(() => {
+    let ignore = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
     async function loadHistory() {
       const startTime = Date.now();
 
@@ -25,6 +28,8 @@ export function useItemHistory(itemId: string) {
 
         const result = await response.json();
 
+        if (ignore) return;
+
         if (!result.success) {
           throw new Error(result.error || "Ошибка загрузки истории");
         }
@@ -32,22 +37,36 @@ export function useItemHistory(itemId: string) {
         setRentals(result.data);
         setTotalPages(result.pagination.totalPages);
       } catch (e) {
-        console.error("Ошибка при загрузке истории:", e);
+        if (!ignore) {
+          console.error("Ошибка при загрузке истории:", e);
+        }
       } finally {
-        setLoading(false);
+        if (!ignore) {
+          setLoading(false);
 
-        const elapsed = Date.now() - startTime;
-        const remaining = Math.max(200 - elapsed, 0);
+          const elapsed = Date.now() - startTime;
+          const remaining = Math.max(200 - elapsed, 0);
 
-        setTimeout(() => {
-          setIsPageLoading(false);
-        }, remaining);
+          timer = setTimeout(() => {
+            if (!ignore) {
+              setIsPageLoading(false);
+            }
+          }, remaining);
+        }
       }
     }
 
     if (itemId) {
       loadHistory();
     }
+
+    return () => {
+      ignore = true;
+
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
   }, [itemId, page]);
 
   return {

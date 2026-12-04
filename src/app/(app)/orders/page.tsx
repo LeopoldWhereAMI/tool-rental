@@ -81,11 +81,20 @@ export default function OrdersListPage() {
   const cancelled = orders.filter((o) => o.status === "cancelled").length;
 
   useEffect(() => {
-    loadAllOrders()
-      .then((data) => setOrders(data))
-      .finally(() => setLoading(false));
+    let ignore = false;
 
-    return () => resetSearch();
+    loadAllOrders()
+      .then((data) => {
+        if (!ignore) setOrders(data);
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+
+    return () => {
+      ignore = true;
+      resetSearch();
+    };
   }, [resetSearch]);
 
   const handleConfirmDelete = async () => {
