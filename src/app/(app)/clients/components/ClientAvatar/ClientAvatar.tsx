@@ -1,7 +1,10 @@
 "use client";
 
+import { useChristmas } from "@/components/ui/Christmas/ChristmasProvider";
+
 import Image from "next/image";
 import styles from "./ClientAvatar.module.css";
+import ChristmasHat from "@/components/ui/Christmas/ChristmasHat/ChristmasHat";
 
 interface ClientAvatarProps {
   clientId: string;
@@ -18,6 +21,8 @@ export default function ClientAvatar({
 }: ClientAvatarProps) {
   const avatarUrl = `https://api.dicebear.com/9.x/croodles/png/seed=${clientId}`;
 
+  const { enabled } = useChristmas();
+
   return (
     <div
       className={`${styles.wrapper} ${styles[variant]} ${
@@ -31,6 +36,7 @@ export default function ClientAvatar({
         height={size}
         className={styles.image}
       />
+      {enabled && <ChristmasHat />}
     </div>
   );
 }
