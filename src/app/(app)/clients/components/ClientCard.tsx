@@ -7,12 +7,12 @@ import {
   Eye,
 } from "lucide-react";
 import ActionsMenu from "@/components/ui/ActionsMenu/ActionsMenu";
-import styles from "../page.module.css";
 import { ClientWithOrders } from "@/types";
 import Link from "next/link";
-import Image from "next/image";
 import { getLoyaltyInfo, getOrderPlural } from "@/helpers";
 import { getClientDisplayName } from "@/helpers/clientUtils";
+import ClientAvatar from "./ClientAvatar/ClientAvatar";
+import styles from "../page.module.css";
 
 interface ClientCardProps {
   client: ClientWithOrders;
@@ -31,7 +31,6 @@ export default function ClientCard({
   onDelete,
   anchor,
 }: ClientCardProps) {
-  const avatarUrl = `https://api.dicebear.com/9.x/croodles/png/seed=${client.id}`;
   const isBlocked = client.is_blacklisted;
   const totalOrders = client.orders?.length || 0;
   const activeOrdersCount =
@@ -48,20 +47,11 @@ export default function ClientCard({
     >
       <div className={styles.cardHeader}>
         <div className={styles.cardAvatarBlock}>
-          <div
-            className={`${styles.cardAvatarWrapper} ${
-              isBlocked ? styles.cardAvatarBlocked : ""
-            }`}
-          >
-            <Image
-              src={avatarUrl}
-              alt="avatar"
-              width={48}
-              height={48}
-              className={styles.cardAvatarImage}
-              // unoptimized
-            />
-          </div>
+          <ClientAvatar
+            clientId={client.id}
+            variant="card"
+            blocked={isBlocked}
+          />
           <div className={styles.cardNameBlock}>
             <div className={styles.cardNameHeaderWrapper}>
               {isBlocked && (
