@@ -19,14 +19,13 @@ import { useMenuAnchor } from "@/components/Portal/useMenuAnchor";
 import OrdersKPI from "./components/OrdersKPI/OrdersKPI";
 import OrdersToolbar from "./components/OrdersToolbar/OrdersToolbar";
 import OrdersTable from "./components/OrdersTable/OrdersTable";
-import Link from "next/link";
-import { PlusCircle } from "lucide-react";
 import { calculateReturnStatus, getActualEndDate } from "@/helpers";
 import CancelOrderModal from "@/components/ui/MyModal/CancelOrderModal";
 import { onOrderRefunded } from "@/helpers/financeIntegration";
 import { useAdaptiveView } from "@/hooks/useAdaptiveView";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import { useSearchStore } from "@/app/store/store";
+import AddButton from "@/components/ui/AddButton/AddButton";
 
 export default function OrdersListPage() {
   const [orders, setOrders] = useState<OrderUI[]>([]);
@@ -187,13 +186,7 @@ export default function OrdersListPage() {
           </span>
         </div>
         <div className={styles.btnWrapper}>
-          <Link
-            href="/orders/add"
-            className={`${styles.btn} ${styles.primary}`}
-          >
-            <PlusCircle size={18} className={styles.btnIcon} />
-            <span className={styles.btnText}>Создать заказ</span>
-          </Link>
+          <AddButton href="/orders/add">Создать заказ</AddButton>
         </div>
       </div>
 

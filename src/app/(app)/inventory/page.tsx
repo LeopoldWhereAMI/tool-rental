@@ -3,15 +3,7 @@
 import styles from "./page.module.css";
 import { useState } from "react";
 import { useInventory } from "@/hooks/useInventory";
-import {
-  Package,
-  CheckCircle,
-  ShoppingCart,
-  Wrench,
-  PlusCircle,
-} from "lucide-react";
-
-import Link from "next/link";
+import { Package, CheckCircle, ShoppingCart, Wrench } from "lucide-react";
 import InventoryFilters from "@/components/Inventory/InventoryFilters/InventoryFilters";
 import SearchInput from "@/components/SearchInput/SearchInput";
 import { useInventoryFilters } from "@/hooks/useInventoryFilters";
@@ -23,6 +15,7 @@ import usePagination from "@/hooks/usePagination";
 import PaginationControls from "@/components/ui/PaginationControls/PaginationControls";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import { useSearchStore } from "@/app/store/store";
+import AddButton from "@/components/ui/AddButton/AddButton";
 
 export default function InventoryPage() {
   const { query, setQuery } = useSearchStore();
@@ -69,10 +62,7 @@ export default function InventoryPage() {
         </div>
 
         <div className={styles.btnWrapper}>
-          <Link href="/inventory/add" className={styles.btnAdd}>
-            <PlusCircle size={16} />
-            <span className={styles.btnText}>Инструмент</span>
-          </Link>
+          <AddButton href="/inventory/add">Добавить инструмент</AddButton>
         </div>
       </div>
 

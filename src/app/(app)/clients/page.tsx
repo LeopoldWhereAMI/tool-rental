@@ -6,7 +6,6 @@ import ErrorBlock from "@/components/ui/ErrorBlock/ErrorBlock";
 import { useClients } from "@/hooks/useClients";
 import usePagination from "@/hooks/usePagination";
 import PaginationControls from "@/components/ui/PaginationControls/PaginationControls";
-import { PlusCircle } from "lucide-react";
 import CreateClientModal from "@/components/ui/MyModal/CreateClientModal/CreateClientModal";
 import { useMenuAnchor } from "@/components/Portal/useMenuAnchor";
 import SearchInput from "@/components/SearchInput/SearchInput";
@@ -15,7 +14,6 @@ import { useFilteredClients } from "@/hooks/useFilteredClients";
 import { ClientsStats } from "./components/ClientsStats";
 import ClientsTable from "./components/ClientsTable";
 import { calculateClientStats } from "@/helpers";
-
 import ViewToggle from "@/components/ui/ViewToggle/ViewToggle";
 import { useAdaptiveView } from "@/hooks/useAdaptiveView";
 import { getClientDisplayName } from "@/helpers/clientUtils";
@@ -23,6 +21,7 @@ import { useFinanceData } from "@/hooks/useFinanceData";
 import styles from "./page.module.css";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import { useSearchStore } from "@/app/store/store";
+import AddButton from "@/components/ui/AddButton/AddButton";
 
 export default function ClientsPage() {
   const { openMenuId, anchor, toggleMenu, closeMenu } = useMenuAnchor();
@@ -96,13 +95,9 @@ export default function ClientsPage() {
           </p>
         </div>
         <div className={styles.btnWrapper}>
-          <button
-            className={styles.addButton}
-            onClick={() => setIsCreateModalOpen(true)}
-          >
-            <PlusCircle size={16} />
-            <span className={styles.btnText}>Клиент</span>
-          </button>
+          <AddButton onClick={() => setIsCreateModalOpen(true)}>
+            Создать клиента
+          </AddButton>
         </div>
       </header>
 
