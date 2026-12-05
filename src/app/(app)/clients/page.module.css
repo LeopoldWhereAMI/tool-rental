@@ -61,21 +61,6 @@
   max-width: 42rem;
 }
 
-.addButton {
-  background-color: var(--primary);
-  color: white;
-  height: 42px;
-  padding: 0 20px;
-  min-width: 165px;
-  border-radius: 8px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: none;
-  transition: all 0.3s ease;
-}
-
 .statsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -686,16 +671,6 @@
 }
 
 @media (hover: hover) {
-  .addButton:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 6px 20px rgba(43, 91, 238, 0.5);
-    transform: translateY(-2px);
-  }
-
-  .addButton:active {
-    transform: translateY(0);
-  }
-
   .contactPhone:hover {
     color: #3b82f6;
     text-decoration: underline;
@@ -805,17 +780,6 @@
 
   .btnWrapper {
     width: 100%;
-  }
-
-  .addButton {
-    width: 100%;
-    justify-content: center;
-    padding: 10px 16px;
-    font-size: 14px;
-  }
-
-  .btnTextHidden {
-    display: none;
   }
 
   .cardsContainer {

@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { DayPicker, DateRange } from "react-day-picker";
 import { eachDayOfInterval, format } from "date-fns";
 import { ru } from "date-fns/locale";
-import styles from "./Calendar.module.css";
 import "react-day-picker/dist/style.css";
 import {
   getBookings,
@@ -13,10 +12,10 @@ import {
   cancelBooking,
   updateBooking,
 } from "@/services/bookings";
-
 import { Calendar1, Check, FileText, Pencil, Phone, X } from "lucide-react";
 import { toast } from "sonner";
 import { parseISODate } from "@/helpers/date";
+import styles from "./Calendar.module.css";
 
 type Props = {
   inventoryId: string;

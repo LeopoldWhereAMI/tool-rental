@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { UseFormSetValue, Path, PathValue, FieldValues } from "react-hook-form";
 
-// Определяем базовый интерфейс подсказки, чтобы хук знал о существовании .value
 interface BaseSuggestion {
   value: string;
 }
@@ -36,30 +35,43 @@ export function useDadataSuggestions<
   useEffect(() => {
     if (isSelectingRef.current) return;
 
+    let ignore = false;
+
     const timer = setTimeout(async () => {
       if (searchValue && searchValue.length >= minChars) {
         setIsLoading(true);
+
         try {
           const res = await suggestFn(searchValue);
-          setSuggestions(res);
+
+          if (!ignore) {
+            setSuggestions(res);
+          }
         } catch (error) {
-          console.error("Dadata fetch error:", error);
-          setSuggestions([]);
+          if (!ignore) {
+            console.error("Dadata fetch error:", error);
+            setSuggestions([]);
+          }
         } finally {
-          setIsLoading(false);
+          if (!ignore) {
+            setIsLoading(false);
+          }
         }
       } else {
         setSuggestions([]);
+        setIsLoading(false);
       }
     }, debounceMs);
 
-    return () => clearTimeout(timer);
+    return () => {
+      ignore = true;
+      clearTimeout(timer);
+    };
   }, [searchValue, suggestFn, minChars, debounceMs]);
 
   const handleSelect = (suggestionValue: string) => {
     isSelectingRef.current = true;
 
-    // Используем PathValue для строгой типизации значения
     setValue(
       fieldName,
       suggestionValue as PathValue<TFieldValues, Path<TFieldValues>>,

@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReactToPrint } from "react-to-print";
-import styles from "./RentalReceiptEditor.module.css";
 import RentalReceiptPrint from "../RentalReceiptPrint/RentalReceiptPrint";
 import { PrinterIcon, PlusCircle, Trash2 } from "lucide-react";
+import styles from "./RentalReceiptEditor.module.css";
 
 type Item = {
   name: string;

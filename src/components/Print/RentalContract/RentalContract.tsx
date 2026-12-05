@@ -21,23 +21,33 @@ const RentalContract = ({ items, orderData, onReady }: Props) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let ignore = false;
+
     const loadTemplate = async () => {
       try {
         const res = await fetch("/api/contract-template");
 
         const data = await res.json();
 
-        if (data.success) {
+        if (!ignore && data.success) {
           setTemplateHtml(data.data);
         }
       } catch (err) {
-        console.error("Fetch error:", err);
+        if (!ignore) {
+          console.error("Fetch error:", err);
+        }
       } finally {
-        setLoading(false);
+        if (!ignore) {
+          setLoading(false);
+        }
       }
     };
 
     loadTemplate();
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const context = useMemo(() => {

@@ -18,6 +18,8 @@ export default function ResetPasswordForm() {
   const [invalidToken, setInvalidToken] = useState(false);
 
   useEffect(() => {
+    let ignore = false;
+
     if (!token) {
       setInvalidToken(true);
       setCheckingToken(false);
@@ -27,16 +29,24 @@ export default function ResetPasswordForm() {
     fetch(`/api/auth/check-reset-token?token=${token}`)
       .then((res) => res.json())
       .then((data) => {
-        if (!data.success) {
+        if (!ignore && !data.success) {
           setInvalidToken(true);
         }
       })
       .catch(() => {
-        setInvalidToken(true);
+        if (!ignore) {
+          setInvalidToken(true);
+        }
       })
       .finally(() => {
-        setCheckingToken(false);
+        if (!ignore) {
+          setCheckingToken(false);
+        }
       });
+
+    return () => {
+      ignore = true;
+    };
   }, [token]);
 
   const handleSubmit = async (e: React.FormEvent) => {
