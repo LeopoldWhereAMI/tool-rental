@@ -1,8 +1,8 @@
 "use client";
 
 import { LucideIcon } from "lucide-react";
-import styles from "../page.module.css";
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import styles from "./StatCard.module.css";
 
 interface StatCardProps {
   label: string;

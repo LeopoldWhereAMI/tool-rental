@@ -1,0 +1,88 @@
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 150px;
+  height: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--kpi-shadow);
+  border-radius: 12px;
+  padding: 24px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.statLabel {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.statValue {
+  color: var(--text-main);
+  font-size: 32px;
+  font-weight: 700;
+  font-family: "Space Grotesk", sans-serif;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  min-height: 35px; /* чтобы скелетон не менял высоту карточки */
+}
+
+.trendWrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0; /* отступ теперь задаёт gap у карточки */
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.trendWrapper span {
+  opacity: 0.9;
+}
+
+.trendPositive {
+  color: #10b981;
+}
+
+.trendNegative {
+  color: #f59e0b;
+}
+
+@media (hover: hover) {
+  .statCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(43, 91, 238, 0.15);
+  }
+}
+
+@media (max-width: 561px) {
+  .statsGrid {
+    gap: 12px;
+  }
+
+  .statCard {
+    min-height: 130px;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .statValue {
+    font-size: 24px;
+    min-height: 28px;
+  }
+}

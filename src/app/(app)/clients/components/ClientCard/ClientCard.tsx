@@ -11,8 +11,8 @@ import { ClientWithOrders } from "@/types";
 import Link from "next/link";
 import { getLoyaltyInfo, getOrderPlural } from "@/helpers";
 import { getClientDisplayName } from "@/helpers/clientUtils";
-import ClientAvatar from "./ClientAvatar/ClientAvatar";
-import styles from "../page.module.css";
+import ClientAvatar from "../ClientAvatar/ClientAvatar";
+import styles from "./ClientCard.module.css";
 
 interface ClientCardProps {
   client: ClientWithOrders;

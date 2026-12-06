@@ -11,8 +11,8 @@ import { ClientWithOrders } from "@/types";
 import Link from "next/link";
 import { getLoyaltyInfo, getOrderPlural } from "@/helpers";
 import { getClientDisplayName } from "@/helpers/clientUtils";
-import ClientAvatar from "./ClientAvatar/ClientAvatar";
-import styles from "../page.module.css";
+import ClientAvatar from "../ClientAvatar/ClientAvatar";
+import styles from "./ClientRow.module.css";
 
 interface ClientRowProps {
   client: ClientWithOrders;
@@ -50,7 +50,7 @@ export default function ClientRow({
             variant="table"
             blocked={isBlocked}
           />
-          <div className={styles.nameInfo}>
+          <div>
             <div className={styles.nameHeaderWrapper}>
               {isBlocked && (
                 <AlertCircle
@@ -74,11 +74,9 @@ export default function ClientRow({
       </td>
 
       <td>
-        <div className={styles.contactCell}>
-          <a href={`tel:${client.phone}`} className={styles.contactPhone}>
-            {client.phone || "—"}
-          </a>
-        </div>
+        <a href={`tel:${client.phone}`} className={styles.contactPhone}>
+          {client.phone || "—"}
+        </a>
       </td>
 
       <td>

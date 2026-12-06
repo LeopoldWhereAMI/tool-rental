@@ -1,8 +1,8 @@
 "use client";
 
 import { TrendingUp, TrendingDown, Activity } from "lucide-react";
-import styles from "../page.module.css";
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import styles from "./ClientsStats.module.css";
 
 interface ClientsStatsProps {
   stats: {

@@ -7,7 +7,7 @@ import { Package, CheckCircle, ShoppingCart, Wrench } from "lucide-react";
 import InventoryFilters from "@/components/Inventory/InventoryFilters/InventoryFilters";
 import SearchInput from "@/components/SearchInput/SearchInput";
 import { useInventoryFilters } from "@/hooks/useInventoryFilters";
-import StatCard from "./components/StatCard";
+import StatCard from "./components/statCard/StatCard";
 import InventoryTable from "./components/InventoryTable";
 import ViewToggle from "@/components/ui/ViewToggle/ViewToggle";
 import { useAdaptiveView } from "@/hooks/useAdaptiveView";

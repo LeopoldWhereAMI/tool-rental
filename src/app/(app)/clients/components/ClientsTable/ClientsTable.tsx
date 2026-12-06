@@ -1,10 +1,11 @@
 "use client";
 
-import ClientRow from "./ClientRow";
-import styles from "../page.module.css";
+import ClientRow from "../ClientRow/ClientRow";
 import { ClientWithOrders, ViewMode } from "@/types";
-import ClientCard from "./ClientCard";
+
 import EmptyBlock from "@/components/ui/EmptyBlock/EmptyBlock";
+import styles from "./ClientsTable.module.css";
+import ClientCard from "../ClientCard/ClientCard";
 
 interface ClientsTableProps {
   clients: ClientWithOrders[];
@@ -40,31 +41,29 @@ export default function ClientsTable({
   const renderContent = () => {
     if (viewMode === "table") {
       return (
-        <div className={styles.tableContainer}>
-          <div className={styles.tableWrapper}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Имя клиента</th>
-                  <th>Контактные данные</th>
-                  <th>Заказы</th>
-                  <th>Статус</th>
-                  <th>Лояльность</th>
-                  <th>Действия</th>
-                </tr>
-              </thead>
-              <tbody>
-                {clients.map((client) => (
-                  <ClientRow
-                    key={client.id}
-                    client={client}
-                    isMenuOpen={openMenuId === client.id}
-                    {...commonProps}
-                  />
-                ))}
-              </tbody>
-            </table>
-          </div>
+        <div className={styles.tableWrapper}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Имя клиента</th>
+                <th>Контактные данные</th>
+                <th>Заказы</th>
+                <th>Статус</th>
+                <th>Лояльность</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody>
+              {clients.map((client) => (
+                <ClientRow
+                  key={client.id}
+                  client={client}
+                  isMenuOpen={openMenuId === client.id}
+                  {...commonProps}
+                />
+              ))}
+            </tbody>
+          </table>
         </div>
       );
     }
@@ -84,5 +83,5 @@ export default function ClientsTable({
     );
   };
 
-  return <div className={styles.viewWrapper}>{renderContent()}</div>;
+  return <div>{renderContent()}</div>;
 }
