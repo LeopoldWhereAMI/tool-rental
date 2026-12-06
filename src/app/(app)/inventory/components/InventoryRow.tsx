@@ -102,11 +102,16 @@ export default function InventoryRow({
 
       <td className={styles.actions}>
         <div className={styles.actionsWrapper}>
-          <Link href={`/inventory/${item.id}`} className={styles.viewButton}>
+          <Link
+            title="Открыть"
+            href={`/inventory/${item.id}`}
+            className={styles.viewButton}
+          >
             <Eye size={18} />
           </Link>
           <button
             type="button"
+            title="Меню"
             data-menu-trigger={item.id}
             className={styles.actionButton}
             onClick={(e) => toggleMenu(e, item.id)}

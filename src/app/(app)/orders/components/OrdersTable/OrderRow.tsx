@@ -123,11 +123,16 @@ export default function OrderRow({
 
       <td className={styles.actions}>
         <div className={styles.actionsWrapper}>
-          <Link href={`/orders/${order.id}`} className={styles.viewButton}>
+          <Link
+            title="Открыть"
+            href={`/orders/${order.id}`}
+            className={styles.viewButton}
+          >
             <Eye size={18} />
           </Link>
           <button
             type="button"
+            title="Меню"
             data-menu-trigger={order.id}
             className={styles.actionButton}
             onClick={(e) => onToggleMenu(e, order.id)}

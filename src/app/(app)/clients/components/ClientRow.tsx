@@ -123,11 +123,16 @@ export default function ClientRow({
 
       <td className={styles.actionsCell}>
         <div className={styles.actionsWrapper}>
-          <Link href={`/clients/${client.id}`} className={styles.viewButton}>
+          <Link
+            title="Открыть"
+            href={`/clients/${client.id}`}
+            className={styles.viewButton}
+          >
             <Eye size={18} />
           </Link>
           <button
             type="button"
+            title="Меню"
             data-menu-trigger={client.id}
             className={styles.actionButton}
             onClick={(e) => onToggleMenu(e, client.id)}
