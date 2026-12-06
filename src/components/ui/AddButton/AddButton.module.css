@@ -17,6 +17,77 @@
   transition: all 0.3s ease;
 }
 
+.xmas {
+  position: relative;
+  background: linear-gradient(135deg, #c0392b 0%, #e74c3c 50%, #1e8449 100%);
+  box-shadow: 0 4px 14px rgba(192, 57, 43, 0.45);
+  overflow: visible;
+}
+
+.xmas::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 11px;
+  border: 2px dotted #fde68a;
+  animation: xmasBlink 1.4s steps(2, jump-none) infinite;
+  pointer-events: none;
+}
+
+@keyframes xmasBlink {
+  0% {
+    border-color: #fde68a;
+  }
+  50% {
+    border-color: #86efac;
+  }
+  100% {
+    border-color: #fca5a5;
+  }
+}
+
+.bell {
+  display: inline-block;
+  transform-origin: 50% 0;
+  font-size: 18px;
+  line-height: 1;
+}
+
+@keyframes xmasRing {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(16deg);
+  }
+  40% {
+    transform: rotate(-14deg);
+  }
+  60% {
+    transform: rotate(9deg);
+  }
+  80% {
+    transform: rotate(-6deg);
+  }
+}
+
+@media (hover: hover) {
+  .xmas:hover {
+    box-shadow: 0 6px 20px rgba(192, 57, 43, 0.5);
+  }
+
+  .btn:hover .bell {
+    animation: xmasRing 0.6s ease-in-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas::before {
+    animation: none;
+  }
+}
+
 @media (hover: hover) {
   .btn:hover {
     filter: brightness(1.1);

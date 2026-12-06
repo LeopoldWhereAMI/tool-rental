@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { PlusCircle } from "lucide-react";
+import { useChristmas } from "@/components/ui/Christmas/ChristmasProvider";
 import styles from "./AddButton.module.css";
 
 type AddButtonProps = {
@@ -9,23 +10,30 @@ type AddButtonProps = {
 } & ({ href: string; onClick?: never } | { onClick: () => void; href?: never });
 
 export default function AddButton({ children, href, onClick }: AddButtonProps) {
+  const { enabled } = useChristmas();
+  const className = `${styles.btn} ${enabled ? styles.xmas : ""}`;
+
   const content = (
     <>
-      <PlusCircle size={18} />
+      {enabled ? (
+        <span className={styles.bell}>🔔</span>
+      ) : (
+        <PlusCircle size={18} />
+      )}
       <span>{children}</span>
     </>
   );
 
   if (href) {
     return (
-      <Link href={href} className={styles.btn}>
+      <Link href={href} className={className}>
         {content}
       </Link>
     );
   }
 
   return (
-    <button type="button" className={styles.btn} onClick={onClick}>
+    <button type="button" className={className} onClick={onClick}>
       {content}
     </button>
   );
