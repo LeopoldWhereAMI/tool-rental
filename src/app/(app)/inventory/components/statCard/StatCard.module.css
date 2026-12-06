@@ -1,0 +1,82 @@
+.statCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 150px;
+  height: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--kpi-shadow);
+  padding: 20px 24px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+@media (hover: hover) {
+  .statCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(43, 91, 238, 0.15);
+  }
+}
+
+.statHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.statIconWrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.statContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.statLabel {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.statValue {
+  display: flex;
+  align-items: center;
+  min-height: 35px; /* чтобы скелетон не менял высоту карточки */
+  font-family: var(--font-space-grotesk);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+@media (max-width: 561px) {
+  .statCard {
+    min-height: 130px;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .statIconWrapper {
+    width: 34px;
+    height: 34px;
+  }
+
+  .statValue {
+    font-size: 24px;
+    min-height: 28px;
+  }
+}

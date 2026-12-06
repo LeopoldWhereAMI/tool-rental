@@ -1,6 +1,5 @@
 "use client";
 
-import styles from "./InventoryTable.module.css";
 import { validateCategory, validateStatus } from "@/helpers";
 import { EllipsisVertical, Eye, Image as ImageIcon } from "lucide-react";
 import Image from "next/image";
@@ -8,6 +7,7 @@ import { InventoryUI } from "@/types";
 import ActionsMenu from "@/components/ui/ActionsMenu/ActionsMenu";
 import Link from "next/link";
 import MaintenanceProgress from "@/components/MaintenanceProgress/MaintenanceProgress";
+import styles from "./InventoryTable.module.css";
 
 type InventoryCardProps = {
   item: InventoryUI;

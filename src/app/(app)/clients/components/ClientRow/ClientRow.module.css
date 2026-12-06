@@ -1,0 +1,222 @@
+.row {
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s;
+}
+
+.row:hover {
+  background-color: var(--nav-hover-bg);
+}
+
+.row td {
+  padding: 16px 24px;
+  white-space: nowrap;
+}
+
+.row td:last-child {
+  padding-right: 24px;
+}
+
+.rowBlacklisted {
+  opacity: 0.6;
+  background-color: rgba(245, 158, 11, 0.03);
+  transition:
+    opacity 0.3s ease,
+    background-color 0.2s ease;
+}
+
+.rowBlacklisted:hover {
+  opacity: 1;
+  background-color: rgba(245, 158, 11, 0.05);
+}
+
+/* Имя */
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nameHeaderWrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.itemName {
+  display: block;
+  color: var(--text-main);
+  font-weight: 400;
+  font-size: 14px;
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.blockedName {
+  color: #f1f5f9;
+}
+
+.blacklistAlert {
+  color: #f97316;
+  flex-shrink: 0;
+}
+
+.subText {
+  color: var(--text-muted);
+  opacity: 0.8;
+  font-size: 12px;
+}
+
+/* Контакт */
+.contactPhone {
+  color: var(--secondary);
+  text-decoration: none;
+  font-size: 14px;
+  cursor: default;
+}
+
+/* Заказы */
+.ordersCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.totalOrders {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.activeOrders {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.hasActive {
+  color: var(--secondary);
+}
+
+.noActive {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+/* Бейджи */
+.statusBadge,
+.loyaltyBadge {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  border: 1px solid transparent;
+}
+
+.statusActive {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.statusIdle {
+  background-color: rgba(148, 163, 184, 0.1);
+  color: var(--text-muted);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+.statusVip {
+  background-color: rgba(168, 85, 247, 0.1);
+  color: #c084fc;
+  border-color: rgba(168, 85, 247, 0.2);
+}
+
+.statusRegular {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #60a5fa;
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.statusNew {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.statusBlacklistedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  background-color: rgba(234, 88, 12, 0.15);
+  color: #f97316;
+  border: 1px solid rgba(249, 115, 22, 0.4);
+}
+
+.statusBlacklistedBadge svg {
+  width: 14px;
+  height: 14px;
+  color: #f97316;
+  flex-shrink: 0;
+}
+
+/* Действия */
+.actionsCell {
+  text-align: right;
+  width: 100px;
+  min-width: 100px;
+}
+
+.actionsWrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.viewButton,
+.actionButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.viewButton:hover,
+.actionButton:hover {
+  color: var(--text-main);
+  background-color: var(--border);
+}
+
+.viewButton svg,
+.actionButton svg {
+  display: block;
+}
+
+@media (hover: hover) {
+  .contactPhone:hover {
+    color: #3b82f6;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 1300px) {
+  .contactPhone {
+    color: #3b82f6;
+    text-decoration: none;
+  }
+}
