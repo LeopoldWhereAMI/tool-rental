@@ -27,7 +27,5 @@ export default function ToolStatusDot({
     toolDotClass = styles.today;
   }
 
-  return (
-    <span className={`${styles.dot} ${toolDotClass} ${className}`}>•</span>
-  );
+  return <span className={`${styles.dot} ${toolDotClass} ${className}`}></span>;
 }

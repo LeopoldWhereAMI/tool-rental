@@ -121,6 +121,9 @@
 }
 
 .cardTools {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   color: var(--text-main);
   font-size: 13px;
   line-height: 1.4;
@@ -133,6 +136,17 @@
   gap: 8px;
   font-size: 14px;
   line-height: 1.2;
+}
+
+.thumbWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.thumbWrap > :last-child {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
 }
 
 .toolNameLink {

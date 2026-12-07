@@ -6,8 +6,9 @@ import Link from "next/link";
 import { EllipsisVertical, Eye } from "lucide-react";
 import ActionsMenu from "@/components/ui/ActionsMenu/ActionsMenu";
 import ToolStatusDot from "../ToolStatusDot/ToolStatusDot";
-import styles from "./OrderCard.module.css";
 import badgeStyles from "../OrdersTable/StatusBadge.module.css";
+import ToolThumb from "../ToolThumb/ToolThumb";
+import styles from "./OrderCard.module.css";
 
 interface OrderCardProps {
   order: OrderUI;
@@ -94,10 +95,13 @@ export default function OrderCard({
             {(order.tools ?? []).length > 0 ? (
               order.tools!.map((t) => (
                 <span key={t.id} className={styles.cardToolItem}>
-                  <ToolStatusDot
-                    endDate={t.end_date}
-                    orderStatus={order.status}
-                  />
+                  <div className={styles.thumbWrap}>
+                    <ToolThumb src={t.image_url} alt={t.name} />
+                    <ToolStatusDot
+                      endDate={t.end_date}
+                      orderStatus={order.status}
+                    />
+                  </div>
                   <Link
                     href={`/inventory/${t.id}`}
                     className={styles.toolNameLink}
@@ -111,6 +115,11 @@ export default function OrderCard({
                 <ToolStatusDot
                   endDate={order.end_date}
                   orderStatus={order.status}
+                />
+                <ToolThumb
+                  src={order.inventory?.image_url}
+                  alt={order.inventory?.name ?? ""}
+                  size={32}
                 />
                 {order.inventory?.name ?? "Инструмент не указан"}
               </span>
@@ -135,7 +144,7 @@ export default function OrderCard({
       <div className={styles.cardFooter}>
         {statusText && (
           <div className={`${styles.cardStatusBadge} ${statusClass}`}>
-            <span className={styles.statusDot}></span>
+            <span className={badgeStyles.statusDot}></span>
             {statusText}
           </div>
         )}

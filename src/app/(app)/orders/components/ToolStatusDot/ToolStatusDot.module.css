@@ -1,4 +1,4 @@
-.dot {
+/* .dot {
   font-size: 20px;
   line-height: 1;
 }
@@ -21,4 +21,29 @@
 
 .cancelled {
   color: #fca5a5;
+} */
+
+/* ToolStatusDot.module.css */
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  box-sizing: content-box;
+}
+
+.today {
+  background: #10b981;
+}
+.pending {
+  background: #f59e0b;
+}
+.overdue {
+  background: #ef4444;
+}
+.completed {
+  background: #9ca3af;
+}
+.cancelled {
+  background: #fca5a5;
 }

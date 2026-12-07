@@ -22,7 +22,19 @@
 .toolsWrapper {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.thumbWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.thumbWrap > :last-child {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
 }
 
 .toolItem {
