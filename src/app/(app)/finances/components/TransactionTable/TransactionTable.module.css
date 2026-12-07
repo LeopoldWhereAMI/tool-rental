@@ -173,4 +173,8 @@
     background-color: rgba(16, 185, 129, 0.1);
     border-color: #10b981;
   }
+
+  .tableRow:hover {
+    background-color: var(--nav-hover-bg);
+  }
 }

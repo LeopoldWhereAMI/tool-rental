@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { YearlyData } from "@/services/financeService";
-import styles from "../page.module.css";
+import styles from "./YearlyStatCard.module.css";
 
 interface YearlyStatCardProps {
   data: YearlyData[];

@@ -13,7 +13,7 @@ import {
   createWithdrawRequest,
   createTransaction,
 } from "@/services/financeService";
-import styles from "../page.module.css";
+import styles from "./FinanceActionForm.module.css";
 
 interface FinanceActionFormProps {
   currentBalance: number;

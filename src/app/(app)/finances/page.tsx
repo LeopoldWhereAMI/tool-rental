@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./page.module.css";
 import { Transaction } from "@/services/financeService";
 import { Banknote, Landmark, TrendingUp } from "lucide-react";
 import FinanceCard from "./components/FinanceCard/FinanceCard";
 import TransactionTable from "./components/TransactionTable/TransactionTable";
 import PaginationControls from "@/components/ui/PaginationControls/PaginationControls";
-import FinanceActionForm from "./components/FinanceActionForm";
+import FinanceActionForm from "./components/FinanceActionForm/FinanceActionForm";
 import CancelTransactionModal from "@/components/ui/MyModal/CancelTransactionModal";
-import YearlyStatCard from "./components/YearlyStatCard";
+import YearlyStatCard from "./components/YearlyStatCard/YearlyStatCard";
 import { useFinanceData } from "@/hooks/useFinanceData";
+import styles from "./page.module.css";
 
 const ITEMS_PER_PAGE = 4;
 
@@ -52,7 +52,7 @@ export default function FinancePage() {
   const totalPages = Math.ceil(totalTransactions / ITEMS_PER_PAGE);
 
   return (
-    <div className={`${styles.pageContainer} ${styles.fadeIn}`}>
+    <div className={`${styles.fadeIn}`}>
       <div className={styles.header}>
         <h1 className={styles.title}>Управление финансами</h1>
       </div>

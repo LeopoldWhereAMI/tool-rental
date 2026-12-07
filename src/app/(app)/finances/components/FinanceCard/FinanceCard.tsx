@@ -50,9 +50,7 @@ export default function FinanceCard({
 
         <div className={styles.cardValue}>
           {loading ? (
-            <div className={styles.valueLoading}>
-              <Spinner />
-            </div>
+            <Spinner />
           ) : (
             <>
               {value}
