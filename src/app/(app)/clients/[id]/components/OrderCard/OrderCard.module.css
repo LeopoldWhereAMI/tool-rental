@@ -1,0 +1,209 @@
+/* ===== variant="active" ===== */
+.activeCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 120px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--kpi-shadow);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.activeCardContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.activeCardMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolIconBox svg {
+  color: var(--secondary);
+}
+
+.activeCardText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--secondary);
+}
+
+.activeCardLabel {
+  font-weight: 600;
+}
+
+.activeCardDetails {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.detailItem span {
+  font-family: var(--font-space-grotesk);
+}
+
+.activeCardPrice {
+  font-family: var(--font-space-grotesk);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ===== variant="list" ===== */
+.listCard {
+  display: grid;
+  grid-template-columns: 100px 2fr 1.5fr 1fr 120px;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--table-shadow);
+  transition: background-color 0.3s ease;
+}
+
+.listValueBold {
+  color: var(--secondary);
+  font-weight: 600;
+  font-family: monospace;
+}
+
+.colDate {
+  font-family: var(--font-space-grotesk);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.colPrice {
+  font-family: var(--font-space-grotesk);
+  font-weight: 700;
+  color: var(--price-color);
+  opacity: 0.6;
+}
+
+.listLabelMobile {
+  display: none;
+}
+
+.detailsLink {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  gap: 4px;
+  color: #3b82f6;
+  font-size: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* ===== бейдж статуса (общий) ===== */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.statusActive {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+.statusCompleted {
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-muted);
+}
+.statusPending {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.statusCancelled {
+  background: rgba(220, 38, 38, 0.08);
+  color: #fca5a5;
+  border-color: rgba(220, 38, 38, 0.15);
+}
+
+.statusLate {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+@media (hover: hover) {
+  .activeCard:hover {
+    box-shadow: var(--kpi-shadow-hover);
+    border-color: var(--primary);
+    transform: translateY(-3px);
+  }
+
+  .listCard:hover {
+    background: var(--nav-hover-bg);
+  }
+
+  .detailsLink:hover {
+    color: #5392f7;
+    text-decoration: underline;
+    filter: brightness(1.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .listCard {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .listLabelMobile {
+    display: inline-block;
+    width: 100px;
+    color: #64748b;
+    font-size: 12px;
+  }
+
+  .colId,
+  .colDate,
+  .colPrice,
+  .colStatus {
+    display: flex;
+    align-items: center;
+  }
+
+  .colStatus {
+    justify-content: flex-start;
+    margin-top: 8px;
+  }
+
+  .statusBadge {
+    width: auto;
+  }
+}

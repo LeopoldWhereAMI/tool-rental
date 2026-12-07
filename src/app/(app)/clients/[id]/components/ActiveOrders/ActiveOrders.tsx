@@ -1,7 +1,7 @@
-import OrderCard from "./OrderCard";
+import OrderCard from "../OrderCard/OrderCard";
 import { Clock } from "lucide-react";
-import styles from "../page.module.css";
 import { OrderUI } from "@/types";
+import styles from "./ActiveOrders.module.css";
 
 interface ActiveOrdersProps {
   orders: OrderUI[];

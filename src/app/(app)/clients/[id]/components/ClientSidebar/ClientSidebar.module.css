@@ -1,0 +1,285 @@
+.sidebar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===== Профиль ===== */
+.profileCard {
+  position: relative;
+  padding: 24px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--table-shadow);
+}
+
+.profileHeader {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.editButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #9aa4c3;
+  backdrop-filter: blur(6px);
+  transition: all 0.25s ease;
+}
+
+.editButton:active {
+  transform: scale(0.95);
+}
+
+.avatarWrapper {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 16px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  border: 2px solid rgba(43, 91, 238, 0.2);
+  overflow: hidden;
+}
+
+.avatarImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.statusBlacklistedBadge {
+  margin-left: 8px;
+  padding: 2px 8px;
+  background: #ef4444;
+  color: white;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.loyaltyBadge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Имена совпадают с className из getLoyaltyInfo */
+.statusVip {
+  background-color: rgba(168, 85, 247, 0.1);
+  color: #c084fc;
+}
+
+.statusRegular {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #60a5fa;
+}
+
+.statusNew {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #fbbf24;
+}
+
+/* ===== Контакты ===== */
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 20px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.titleIcon {
+  margin-top: 2px;
+  color: #2b5bee;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.contactInfo p {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.contactInfo span {
+  font-family: var(--font-space-grotesk);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* ===== Чёрный список ===== */
+.blacklistActionWrapper {
+  margin-top: 20px;
+  padding-top: 16px;
+}
+
+.blacklistBtn,
+.unblacklistBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.blacklistBtn {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.unblacklistBtn {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.blockingReasonCard {
+  padding: 20px;
+  background: rgba(220, 38, 38, 0.05);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: 12px;
+}
+
+.blockingReasonTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #ef4444;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.blockingReasonText {
+  color: #fca5a5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ===== Аналитика ===== */
+.insightsCard {
+  padding: 24px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--table-shadow);
+}
+
+.sidebarTitle {
+  margin-bottom: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.miniStat {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  background: var(--table-thead);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.statLabel {
+  margin-bottom: 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.statValue {
+  font-family: var(--font-space-grotesk);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+@media (hover: hover) {
+  .editButton:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.25),
+      rgba(99, 102, 241, 0.25)
+    );
+    border-color: rgba(99, 102, 241, 0.6);
+    color: #ffffff;
+    box-shadow:
+      0 0 0 1px rgba(99, 102, 241, 0.4),
+      0 4px 14px rgba(59, 130, 246, 0.35);
+  }
+
+  .blacklistBtn:hover {
+    background: #ef4444;
+    color: white;
+  }
+
+  .unblacklistBtn:hover {
+    background: #22c55e;
+    color: white;
+  }
+}

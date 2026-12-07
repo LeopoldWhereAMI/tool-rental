@@ -1,11 +1,12 @@
 import { OrderUI } from "@/types";
 import { History } from "lucide-react";
-import OrderCard from "./OrderCard";
+
 import SearchInput from "@/components/SearchInput/SearchInput";
 import PaginationControls from "@/components/ui/PaginationControls/PaginationControls";
 import usePagination from "@/hooks/usePagination";
 import { useMemo, useState } from "react";
-import styles from "../page.module.css";
+import OrderCard from "../OrderCard/OrderCard";
+import styles from "./OrdersHistory.module.css";
 
 interface OrdersHistoryProps {
   orders: OrderUI[];

@@ -1,6 +1,5 @@
 "use client";
 
-import styles from "./InventoryTable.module.css";
 import { useState } from "react";
 import { InventoryUI, ViewMode } from "@/types";
 import { deleteInventory } from "@/services/inventoryService";
@@ -9,8 +8,9 @@ import DeleteConfirmModal from "@/components/ui/MyModal/DeleteConfirmModal";
 import ErrorBlock from "@/components/ui/ErrorBlock/ErrorBlock";
 import EmptyBlock from "@/components/ui/EmptyBlock/EmptyBlock";
 import { useMenuAnchor } from "@/components/Portal/useMenuAnchor";
-import InventoryRow from "./InventoryRow";
-import InventoryCard from "./InventoryCard";
+import InventoryRow from "../InventoryRow/InventoryRow";
+import InventoryCard from "../InventoryCard/InventoryCard";
+import styles from "./InventoryTable.module.css";
 
 type InventoryTableProps = {
   items: InventoryUI[];
