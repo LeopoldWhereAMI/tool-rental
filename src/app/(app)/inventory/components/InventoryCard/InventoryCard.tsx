@@ -7,7 +7,7 @@ import { InventoryUI } from "@/types";
 import ActionsMenu from "@/components/ui/ActionsMenu/ActionsMenu";
 import Link from "next/link";
 import MaintenanceProgress from "@/components/MaintenanceProgress/MaintenanceProgress";
-import styles from "./InventoryTable.module.css";
+import styles from "./InventoryCard.module.css";
 
 type InventoryCardProps = {
   item: InventoryUI;
@@ -130,10 +130,7 @@ export default function InventoryCard({
         <span className={styles.cardSectionLabel}>
           Техническое обслуживание
         </span>
-        <div
-          className={styles.cardMaintenanceWrapper}
-          style={{ marginTop: "8px" }}
-        >
+        <div style={{ marginTop: "8px" }}>
           <MaintenanceProgress
             current={item.work_days_count || 0}
             interval={item.maintenance_interval_days || 30}

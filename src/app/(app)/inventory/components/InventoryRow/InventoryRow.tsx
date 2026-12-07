@@ -7,7 +7,7 @@ import { InventoryUI } from "@/types";
 import ActionsMenu from "@/components/ui/ActionsMenu/ActionsMenu";
 import Link from "next/link";
 import MaintenanceProgress from "@/components/MaintenanceProgress/MaintenanceProgress";
-import styles from "./InventoryTable.module.css";
+import styles from "./InventoryRow.module.css";
 
 type InventoryRowProps = {
   item: InventoryUI;
@@ -51,8 +51,7 @@ export default function InventoryRow({
                 fill
                 unoptimized
                 style={{ objectFit: "cover" }}
-                className={styles.productImage}
-                sizes="44px"
+                sizes="60px"
               />
             ) : (
               <ImageIcon size={24} color="#9ca3af" />
@@ -67,13 +66,13 @@ export default function InventoryRow({
         </div>
       </td>
 
-      <td className={styles.colCategory}>
+      <td>
         <span className={styles.categoryBadge}>
           {item.category && validateCategory(item.category)}
         </span>
       </td>
 
-      <td className={styles.colStatus}>
+      <td>
         {item.status && (
           <span
             className={`${styles.statusBadge} ${getStatusClass(item.status)}`}
@@ -100,7 +99,7 @@ export default function InventoryRow({
         </div>
       </td>
 
-      <td className={styles.actions}>
+      <td>
         <div className={styles.actionsWrapper}>
           <Link
             title="Открыть"

@@ -1,0 +1,131 @@
+.productCell {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.productImagePlaceholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  background-color: var(--table-thead);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.productName {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.productId {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.categoryBadge {
+  padding: 4px 10px;
+  background: var(--table-thead);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.statusAvailable {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+.statusRented {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
+.statusMaintenance {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.statusAvailable .dot {
+  background-color: #10b981;
+}
+.statusRented .dot {
+  background-color: #3b82f6;
+}
+.statusMaintenance .dot {
+  background-color: #f59e0b;
+}
+
+.priceCell {
+  font-family: var(--font-space-grotesk);
+  font-weight: 600;
+  color: var(--price-color);
+}
+
+.pricePeriod {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.actionsWrapper {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.viewButton,
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .viewButton:hover,
+  .actionButton:hover {
+    color: var(--text-main);
+    background-color: var(--border);
+  }
+}
