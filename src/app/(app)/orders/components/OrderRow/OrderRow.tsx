@@ -1,12 +1,14 @@
 "use client";
 
-import styles from "./OrdersTable.module.css";
 import { OrderUI } from "@/types";
 import ActionsMenu from "@/components/ui/ActionsMenu/ActionsMenu";
 import { useOrderStatusInfo } from "@/hooks/useOrderStatusInfo";
 import { EllipsisVertical, Eye } from "lucide-react";
 import Link from "next/link";
 import ToolStatusDot from "../ToolStatusDot/ToolStatusDot";
+import badgeStyles from "../OrdersTable/StatusBadge.module.css";
+import ToolThumb from "../ToolThumb/ToolThumb";
+import styles from "./OrderRow.module.css";
 
 interface OrderRowProps {
   order: OrderUI;
@@ -38,16 +40,19 @@ export default function OrderRow({
   const clientName = order?.client?.display_name;
 
   const clientPhone = order?.client?.phone || "";
+
   const statusClass = statusVariant
-    ? styles[statusVariant as keyof typeof styles]
+    ? badgeStyles[statusVariant as keyof typeof badgeStyles]
     : "";
 
   const toolsList = order.tools?.length ? (
     <div className={styles.toolsWrapper}>
       {order.tools.map((t) => (
         <div key={t.id} className={styles.toolItem}>
-          <ToolStatusDot endDate={t.end_date} orderStatus={order.status} />
-
+          <div className={styles.thumbWrap}>
+            <ToolThumb src={t.image_url} alt={t.name} />
+            <ToolStatusDot endDate={t.end_date} orderStatus={order.status} />
+          </div>
           <Link href={`/inventory/${t.id}`} className={styles.toolNameLink}>
             {t.name}
           </Link>
@@ -57,6 +62,10 @@ export default function OrderRow({
   ) : (
     <div className={styles.toolItem}>
       <ToolStatusDot endDate={order.end_date} orderStatus={order.status} />
+      <ToolThumb
+        src={order.inventory?.image_url}
+        alt={order.inventory?.name ?? ""}
+      />
       {order.inventory?.name}
     </div>
   );
@@ -115,7 +124,7 @@ export default function OrderRow({
       <td className={styles.statusCell}>
         {statusText && (
           <span className={`${styles.statusBadge} ${statusClass}`}>
-            <span className={styles.statusDot}></span>
+            <span className={badgeStyles.statusDot}></span>
             {statusText}
           </span>
         )}
