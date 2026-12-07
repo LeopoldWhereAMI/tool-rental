@@ -14,7 +14,7 @@ import Link from "next/link";
 import { useBlacklist } from "@/hooks/useBlacklist";
 import BlacklistModal from "@/components/ui/MyModal/BlacklistModal";
 import { getClientDisplayName } from "@/helpers/clientUtils";
-import styles from "../page.module.css";
+import styles from "./ClientSidebar.module.css";
 
 interface ClientSidebarProps {
   client: ClientWithOrders;

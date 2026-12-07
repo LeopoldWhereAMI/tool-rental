@@ -2,17 +2,17 @@
 
 import { useParams } from "next/navigation";
 import ErrorBlock from "@/components/ui/ErrorBlock/ErrorBlock";
-import ClientSidebar from "./components/ClientSidebar";
+import ClientSidebar from "./components/ClientSidebar/ClientSidebar";
 import { AlertCircle, AlertTriangle } from "lucide-react";
-import ActiveOrders from "./components/ActiveOrders";
-import OrdersHistory from "./components/OrdersHistory";
+import ActiveOrders from "./components/ActiveOrders/ActiveOrders";
 import { useClientDetails } from "@/hooks/useClientDetails";
 import PageContainer from "@/components/PageContainer/PageContainer";
 import { useMemo } from "react";
 import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
 import { getClientDisplayName } from "@/helpers/clientUtils";
-import styles from "./page.module.css";
 import Spinner from "@/components/ui/Spinner/Spinner";
+import OrdersHistory from "./components/OrdersHistory/OrdersHistory";
+import styles from "./page.module.css";
 
 export default function ClientDetailsPage() {
   const { id } = useParams();

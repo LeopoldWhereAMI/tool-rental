@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Box, Calendar, ExternalLink } from "lucide-react";
 import { validateOrderStatus } from "@/helpers";
-import styles from "../page.module.css";
+import styles from "./OrderCard.module.css";
 
 interface OrderCardProps {
   order: {
