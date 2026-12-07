@@ -1,0 +1,24 @@
+.dot {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.today {
+  color: #10b981;
+}
+
+.pending {
+  color: #f59e0b;
+}
+
+.overdue {
+  color: #ef4444;
+}
+
+.completed {
+  color: #9ca3af;
+}
+
+.cancelled {
+  color: #fca5a5;
+}

@@ -1,5 +1,5 @@
-import styles from "../OrdersTable/OrdersTable.module.css";
 import { calculateReturnStatus } from "@/helpers";
+import styles from "./ToolStatusDot.module.css";
 
 interface ToolStatusDotProps {
   endDate: string | null;
@@ -15,19 +15,19 @@ export default function ToolStatusDot({
 }: ToolStatusDotProps) {
   const toolStatus = calculateReturnStatus(endDate || "", orderStatus);
 
-  let toolDotClass = styles.badgePending;
+  let toolDotClass = styles.pending;
 
   if (orderStatus === "cancelled") {
-    toolDotClass = styles.badgeCancelled;
+    toolDotClass = styles.cancelled;
   } else if (orderStatus === "completed") {
-    toolDotClass = styles.badgeCompleted;
+    toolDotClass = styles.completed;
   } else if (toolStatus.type === "overdue") {
-    toolDotClass = styles.badgeOverdue;
+    toolDotClass = styles.overdue;
   } else if (toolStatus.text === "Сегодня возврат") {
-    toolDotClass = styles.badgeToday;
+    toolDotClass = styles.today;
   }
 
   return (
-    <span className={`${styles.toolDot} ${toolDotClass} ${className}`}>•</span>
+    <span className={`${styles.dot} ${toolDotClass} ${className}`}>•</span>
   );
 }

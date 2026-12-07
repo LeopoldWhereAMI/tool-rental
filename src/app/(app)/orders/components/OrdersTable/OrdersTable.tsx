@@ -2,7 +2,7 @@
 
 import styles from "./OrdersTable.module.css";
 import { OrderUI, ViewMode } from "@/types";
-import OrderRow from "./OrderRow";
+import OrderRow from "../OrderRow/OrderRow";
 import OrderCard from "../OrderCard/OrderCard";
 import EmptyBlock from "@/components/ui/EmptyBlock/EmptyBlock";
 import Spinner from "@/components/ui/Spinner/Spinner";
@@ -29,7 +29,6 @@ export default function OrdersTable({
     return (
       <div className={styles.tableContainer}>
         <div className={styles.wrapper}>
-          {/* временно */}
           <div className={styles.loading}>
             <Spinner size={22} />
           </div>
@@ -79,5 +78,5 @@ export default function OrdersTable({
     );
   };
 
-  return <div className={styles.mainWrapper}>{renderContent()}</div>;
+  return <div>{renderContent()}</div>;
 }

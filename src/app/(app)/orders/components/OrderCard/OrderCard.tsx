@@ -1,12 +1,13 @@
 "use client";
 
-import styles from "../OrdersTable/OrdersTable.module.css";
 import { OrderUI } from "@/types";
 import { useOrderStatusInfo } from "@/hooks/useOrderStatusInfo";
 import Link from "next/link";
 import { EllipsisVertical, Eye } from "lucide-react";
 import ActionsMenu from "@/components/ui/ActionsMenu/ActionsMenu";
 import ToolStatusDot from "../ToolStatusDot/ToolStatusDot";
+import styles from "./OrderCard.module.css";
+import badgeStyles from "../OrdersTable/StatusBadge.module.css";
 
 interface OrderCardProps {
   order: OrderUI;
@@ -34,7 +35,7 @@ export default function OrderCard({
   const clientPhone = order?.client?.phone || "";
 
   const statusClass = statusVariant
-    ? styles[statusVariant as keyof typeof styles]
+    ? badgeStyles[statusVariant as keyof typeof badgeStyles]
     : "";
 
   return (

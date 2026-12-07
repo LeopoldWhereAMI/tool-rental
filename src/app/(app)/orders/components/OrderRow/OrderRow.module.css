@@ -1,0 +1,214 @@
+.row {
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.15s ease;
+}
+
+.row:hover {
+  background-color: var(--nav-hover-bg);
+}
+
+.rowOverdue {
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.orderId {
+  color: var(--secondary);
+  font-size: 14px;
+  font-family: var(--font-space-grotesk);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toolsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toolItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.toolNameLink {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
+  display: inline-block;
+  text-transform: capitalize;
+}
+
+.tools {
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-main);
+  text-transform: capitalize;
+}
+
+.client {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--text-main);
+  text-transform: capitalize;
+}
+
+.clientLink {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+}
+
+.clientName {
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease;
+  line-height: 1.2;
+  display: inline-block;
+}
+
+.phone {
+  color: #3b82f6;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-space-grotesk);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.price {
+  color: var(--price-color);
+  font-family: var(--font-space-grotesk);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.periodCell {
+  padding: 12px 8px;
+  vertical-align: middle;
+}
+
+.dateWrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: inherit;
+}
+
+.dateBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.month {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.day {
+  font-size: 12px;
+  font-family: var(--font-space-grotesk);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.dateSeparator {
+  color: var(--text-muted);
+  font-size: 18px;
+  font-weight: 300;
+}
+
+.dayOverdue {
+  color: #ef4444;
+  font-family: var(--font-space-grotesk);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.monthOverdue {
+  font-style: italic;
+  font-weight: 600;
+  color: #ef4444;
+  opacity: 0.8;
+}
+
+.statusCell {
+  white-space: nowrap;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.actions {
+  text-align: right;
+  width: 100px;
+  min-width: 100px;
+}
+
+.actionsWrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.viewButton,
+.actionButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+.viewButton:hover,
+.actionButton:hover {
+  color: var(--text-main);
+  background-color: var(--border);
+}
+
+.viewButton svg,
+.actionButton svg {
+  display: block;
+}
+
+@media (hover: hover) {
+  .toolNameLink:hover {
+    border-bottom-color: rgba(0, 112, 243, 0.4);
+    color: #0070f3;
+  }
+
+  .clientLink:hover .clientName {
+    color: #0070f3;
+    border-bottom-color: rgba(0, 112, 243, 0.4);
+  }
+
+  .phone:hover {
+    text-decoration: underline;
+  }
+}

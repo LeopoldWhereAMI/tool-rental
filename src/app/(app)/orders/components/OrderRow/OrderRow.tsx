@@ -1,12 +1,13 @@
 "use client";
 
-import styles from "./OrdersTable.module.css";
 import { OrderUI } from "@/types";
 import ActionsMenu from "@/components/ui/ActionsMenu/ActionsMenu";
 import { useOrderStatusInfo } from "@/hooks/useOrderStatusInfo";
 import { EllipsisVertical, Eye } from "lucide-react";
 import Link from "next/link";
 import ToolStatusDot from "../ToolStatusDot/ToolStatusDot";
+import styles from "./OrderRow.module.css";
+import badgeStyles from "../OrdersTable/StatusBadge.module.css";
 
 interface OrderRowProps {
   order: OrderUI;
@@ -38,8 +39,9 @@ export default function OrderRow({
   const clientName = order?.client?.display_name;
 
   const clientPhone = order?.client?.phone || "";
+
   const statusClass = statusVariant
-    ? styles[statusVariant as keyof typeof styles]
+    ? badgeStyles[statusVariant as keyof typeof badgeStyles]
     : "";
 
   const toolsList = order.tools?.length ? (
