@@ -51,7 +51,8 @@ export default function InventoryRow({
                 fill
                 unoptimized
                 style={{ objectFit: "cover" }}
-                sizes="60px"
+                className={styles.productImage}
+                sizes="44px"
               />
             ) : (
               <ImageIcon size={24} color="#9ca3af" />
@@ -66,13 +67,13 @@ export default function InventoryRow({
         </div>
       </td>
 
-      <td>
+      <td className={styles.colCategory}>
         <span className={styles.categoryBadge}>
           {item.category && validateCategory(item.category)}
         </span>
       </td>
 
-      <td>
+      <td className={styles.colStatus}>
         {item.status && (
           <span
             className={`${styles.statusBadge} ${getStatusClass(item.status)}`}
@@ -99,7 +100,7 @@ export default function InventoryRow({
         </div>
       </td>
 
-      <td>
+      <td className={styles.actions}>
         <div className={styles.actionsWrapper}>
           <Link
             title="Открыть"
