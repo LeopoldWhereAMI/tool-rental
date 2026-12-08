@@ -50,7 +50,9 @@ export default function TransactionTable({
             const isCancelled = transaction.status === "cancelled";
             const type = TYPE_CONFIG[transaction.type];
             const displayColor = isCancelled ? "#92a0c9" : type.color;
-
+            const description = transaction.description
+              .replace(/(по заказу #[^\s:]+)\s*:[\s\S]*$/i, "$1")
+              .replace(/^Вывод средств\s*:\s*/i, "");
             return (
               <tr
                 key={transaction.id}
@@ -82,11 +84,7 @@ export default function TransactionTable({
 
                 <td className={styles.tableCell}>
                   <div className={styles.descriptionBlock}>
-                    <div className={styles.descriptionMain}>
-                      {transaction.description.includes(":")
-                        ? transaction.description.split(":")[0]
-                        : transaction.description}
-                    </div>
+                    <div className={styles.descriptionMain}>{description}</div>
                     {isCancelled && (
                       <span className={styles.cancelledBadge}>Отменена</span>
                     )}
