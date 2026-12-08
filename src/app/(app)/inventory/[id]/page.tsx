@@ -36,6 +36,7 @@ export default function InventoryItemPage() {
   const [isMaintenanceModalOpen, setIsMaintenanceModalOpen] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(true);
+  const [isTall, setIsTall] = useState(false);
 
   const params = useParams();
   const id = params.id as string;
@@ -141,18 +142,33 @@ export default function InventoryItemPage() {
           <div className={styles.leftColumn}>
             <div className={styles.heroImageContainer}>
               {item?.image_url ? (
-                <Image
-                  src={item.image_url}
-                  alt={item.name || "Tool Image"}
-                  fill
-                  priority
-                  sizes="(max-width: 1200px) 50vw, 35vw"
-                  className={`${styles.heroImage} ${
-                    isImageLoading ? styles.imageLoading : styles.imageLoaded
-                  }`}
-                  onLoad={() => setIsImageLoading(false)}
-                  // unoptimized
-                />
+                <>
+                  {isTall && (
+                    <Image
+                      src={item.image_url}
+                      alt=""
+                      aria-hidden
+                      fill
+                      sizes="100px"
+                      className={styles.heroBackdrop}
+                    />
+                  )}
+                  <Image
+                    src={item.image_url}
+                    alt={item.name || "Tool Image"}
+                    fill
+                    priority
+                    sizes="(max-width: 600px) 100vw, (max-width: 1200px) 560px, 40vw"
+                    className={`${styles.heroImage} ${isTall ? styles.heroContain : ""} ${
+                      isImageLoading ? styles.imageLoading : styles.imageLoaded
+                    }`}
+                    onLoad={(e) => {
+                      const { naturalWidth, naturalHeight } = e.currentTarget;
+                      setIsTall(naturalWidth / naturalHeight < 1.2);
+                      setIsImageLoading(false);
+                    }}
+                  />
+                </>
               ) : (
                 <div className={styles.imagePlaceholder}>
                   <ImageIcon size={64} strokeWidth={1} />
