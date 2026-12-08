@@ -159,15 +159,16 @@
 }
 
 /* ===== IMAGE ===== */
+
 .heroImageContainer {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  background-color: var(--surface);
+  aspect-ratio: 4 / 3;
+  position: relative;
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
-  position: relative;
-  overflow: hidden;
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
   box-shadow: var(--table-shadow);
@@ -177,14 +178,20 @@
 }
 
 .heroImage {
-  padding: 12px;
-  object-fit: contain;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
+  object-fit: cover;
+  object-position: center;
   transition: opacity 0.4s ease-in-out;
+}
+
+.heroContain {
+  object-fit: contain;
+}
+
+.heroBackdrop {
+  object-fit: cover;
+  filter: blur(24px);
+  transform: scale(1.15);
+  opacity: 0.5;
 }
 
 .imageLoading {
@@ -433,8 +440,8 @@
   }
 
   .heroImageContainer {
-    aspect-ratio: 16 / 10;
-    max-height: 400px;
+    max-width: 560px;
+    margin: 0 auto;
   }
 
   .metricsRow {
@@ -473,11 +480,6 @@
 
   .headerSection {
     margin-bottom: 24px;
-  }
-
-  .heroImageContainer {
-    aspect-ratio: 16 / 10;
-    max-height: 350px;
   }
 
   .metricsRow {
@@ -529,11 +531,6 @@
 
   .statusBadge {
     align-self: flex-start;
-  }
-
-  .heroImageContainer {
-    aspect-ratio: 3 / 4;
-    max-height: none;
   }
 }
 

@@ -1,48 +1,45 @@
 .uploaderWrapper {
   width: 100%;
   margin-bottom: 1.5rem;
-  aspect-ratio: 1 / 1; /* Квадратная область для загрузки */
-  position: relative;
 }
 
-.uploaderWrapper:has(img) {
-  border: 1px solid var(--border);
+.dropzone,
+.imagePreviewContainer {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   border-radius: 16px;
-  padding: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
 }
 
 .dropzone {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 2px dashed rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
-  padding: 3rem 1rem;
+  padding: 1rem;
+  border: 2px dashed var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  background: rgba(15, 23, 42, 0.3);
-  color: #94a3b8;
+  transition: border-color 0.3s ease;
 }
 
 .dropzone:hover {
-  border-color: #4f46e5;
-  background: rgba(79, 70, 229, 0.05);
-  color: #f8fafc;
+  border-color: var(--primary);
 }
 
 .imagePreviewContainer {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: 12px;
-  overflow: hidden;
-  background: rgba(15, 23, 42, 0.3);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.previewImage {
   object-fit: cover;
   transition:
     opacity 0.5s ease,
-    filter 0.5s ease;
+    filter 0.5s ease,
+    transform 0.5s ease;
 }
 
 .imgLoading {
@@ -55,82 +52,50 @@
   filter: blur(0);
 }
 
+.imagePreviewContainer:hover .previewImage {
+  transform: scale(1.03);
+}
+
 .overlayLoader {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
   z-index: 2;
 }
 
 .spinner {
-  animation: spin 1s linear infinite;
   color: var(--primary);
+  animation: spin 1s linear infinite;
 }
 
 @keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
   to {
     transform: rotate(360deg);
   }
-}
-
-.previewImage {
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.imagePreviewContainer:hover .previewImage {
-  transform: scale(1.03);
 }
 
 .removeBtn {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: rgba(239, 68, 68, 0.9);
-  backdrop-filter: blur(4px);
-  color: white;
+  display: flex;
+  padding: 6px;
   border: none;
   border-radius: 8px;
-  padding: 6px;
-  cursor: pointer;
-  display: flex;
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  transition: all 0.2s ease;
+  cursor: pointer;
   z-index: 10;
+  transition: all 0.2s ease;
 }
 
 .removeBtn:hover {
   background: #ef4444;
   transform: translateY(-2px);
-}
-
-.loadingState {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  color: #6366f1;
-}
-
-.spinner {
-  animation: spin 1s linear infinite;
-  color: #6366f1;
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .placeholderState {
@@ -144,15 +109,19 @@
 .placeholderState span {
   font-size: 15px;
   font-weight: 500;
-  color: #f1f5f9;
+  color: var(--text-main);
 }
 
 .placeholderState small {
   font-size: 12px;
-  color: #64748b;
 }
 
 .placeholderState svg {
-  color: #4f46e5;
-  filter: drop-shadow(0 0 8px rgba(79, 70, 229, 0.3));
+  color: var(--primary);
+}
+
+@media (max-width: 480px) {
+  .placeholderState {
+    gap: 6px;
+  }
 }
