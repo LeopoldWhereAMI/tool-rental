@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "../../../../../../auth";
+import { splitDiscount } from "@/app/(app)/orders/[id]/components/OrderExtension/helper";
 
 export async function POST(
   request: Request,
@@ -24,6 +25,15 @@ export async function POST(
 
     const days = Number(body.days);
     const orderItemIds = body.orderItemIds;
+
+    const discount = Number(body.discount ?? 0);
+
+    if (!Number.isFinite(discount) || discount < 0) {
+      return NextResponse.json(
+        { success: false, error: "Некорректная скидка" },
+        { status: 400 },
+      );
+    }
 
     if (!Number.isInteger(days) || days <= 0) {
       return NextResponse.json(
@@ -95,11 +105,20 @@ export async function POST(
         }
       }
 
+      const baseAmounts = orderItems.map((item) => item.priceAtTime * days);
+
+      if (discount > baseAmounts.reduce((sum, a) => sum + a, 0)) {
+        throw new Error("DISCOUNT_TOO_LARGE");
+      }
+
+      const discounts = splitDiscount(baseAmounts, discount);
+
       const extensions = [];
 
       // Продлеваем каждую выбранную позицию
-      for (const orderItem of orderItems) {
-        const amount = orderItem.priceAtTime * days;
+      for (const [index, orderItem] of orderItems.entries()) {
+        const amount =
+          Math.round((baseAmounts[index] - discounts[index]) * 100) / 100;
 
         const newEndDate = new Date(orderItem.endDate);
         newEndDate.setDate(newEndDate.getDate() + days);
@@ -206,6 +225,13 @@ export async function POST(
             success: false,
             error: "Одна или несколько выбранных позиций просрочены",
           },
+          { status: 400 },
+        );
+      }
+
+      if (error.message === "DISCOUNT_TOO_LARGE") {
+        return NextResponse.json(
+          { success: false, error: "Скидка больше стоимости продления" },
           { status: 400 },
         );
       }

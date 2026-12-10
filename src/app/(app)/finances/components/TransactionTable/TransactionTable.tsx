@@ -85,7 +85,6 @@ export default function TransactionTable({
                 <td className={styles.tableCell}>
                   <div className={styles.descriptionBlock}>
                     <div className={styles.descriptionMain}>{description}</div>
-
                     {isCancelled && (
                       <span className={styles.cancelledBadge}>Отменена</span>
                     )}
