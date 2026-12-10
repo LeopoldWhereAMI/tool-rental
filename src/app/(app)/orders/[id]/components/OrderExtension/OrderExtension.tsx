@@ -5,8 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useOrderStatusInfo } from "@/hooks/useOrderStatusInfo";
 import { payOrderExtensions } from "@/services/orderExtensionService";
-import { getInstrumentWord } from "./helper";
-import { Portal } from "@/components/Portal/Portal";
+import ExtensionModal from "./ExtensionModal/ExtensionModal";
 import styles from "./OrderExtension.module.css";
 
 type OrderExtensionProps = {
@@ -26,9 +25,8 @@ export default function OrderExtension({
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const { isCompleted, isOverdue } = useOrderStatusInfo(order);
-
   const [days, setDays] = useState(1);
-
+  const [discount, setDiscount] = useState("");
   const [selectedOrderItemIds, setSelectedOrderItemIds] = useState<string[]>(
     [],
   );
@@ -40,7 +38,6 @@ export default function OrderExtension({
     OrderDetailsUI["extensions"]
   >([]);
 
-  // const availableItems = order.order_items.filter((item) => !item.is_custom);
   const availableItems = order.order_items;
 
   const selectedItems = availableItems.filter((item) =>
@@ -52,6 +49,12 @@ export default function OrderExtension({
     0,
   );
 
+  const discountValue = Math.min(
+    Math.max(Math.floor(Number(discount) || 0), 0),
+    extensionAmount,
+  );
+  const extensionTotal = extensionAmount - discountValue;
+
   const allSelected =
     availableItems.length > 0 &&
     selectedOrderItemIds.length === availableItems.length;
@@ -59,11 +62,11 @@ export default function OrderExtension({
   const handleOpen = () => {
     setIsClosing(false);
 
-    // По умолчанию продлеваем весь заказ
     setSelectedOrderItemIds(availableItems.map((item) => item.id));
 
     setDays(1);
     setIsOpen(true);
+    setDiscount("");
   };
 
   const handleClose = () => {
@@ -111,6 +114,7 @@ export default function OrderExtension({
         body: JSON.stringify({
           days,
           orderItemIds: selectedOrderItemIds,
+          discount: discountValue,
         }),
       });
 
@@ -168,6 +172,8 @@ export default function OrderExtension({
 
     try {
       for (const extension of createdExtensions) {
+        if (extension.amount <= 0) continue;
+
         await payOrderExtensions({
           orderId: order.id,
           extensionId: extension.id,
@@ -232,161 +238,23 @@ export default function OrderExtension({
       </button>
 
       {isOpen && (
-        <Portal>
-          <div
-            className={`${styles.overlay} ${
-              isClosing ? styles.overlayClosing : ""
-            }`}
-          >
-            <div
-              className={`${styles.modal} ${
-                isClosing ? styles.modalClosing : ""
-              }`}
-            >
-              <h3 className={styles.title}>Продление аренды</h3>
-
-              <div className={styles.field}>
-                <div className={styles.itemsHeader}>
-                  <span className={styles.label}>Позиции для продления</span>
-
-                  <span className={styles.itemsCount}>
-                    {selectedOrderItemIds.length} из {availableItems.length}
-                  </span>
-                </div>
-
-                <div className={styles.items}>
-                  <button
-                    type="button"
-                    className={`${styles.itemButton} ${styles.selectAllButton} ${
-                      allSelected ? styles.itemButtonActive : ""
-                    }`}
-                    onClick={handleToggleAll}
-                  >
-                    <span
-                      className={`${styles.checkbox} ${
-                        allSelected ? styles.checkboxActive : ""
-                      }`}
-                    >
-                      {allSelected && "✓"}
-                    </span>
-
-                    <span className={styles.itemName}>
-                      {allSelected
-                        ? "Все инструменты выбраны"
-                        : "Выбрать все инструменты"}
-                    </span>
-                  </button>
-                  {availableItems.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={`${styles.itemButton} ${
-                        selectedOrderItemIds.includes(item.id)
-                          ? styles.itemButtonActive
-                          : ""
-                      }`}
-                      onClick={() => handleToggleItem(item.id)}
-                    >
-                      <span
-                        className={`${styles.checkbox} ${
-                          selectedOrderItemIds.includes(item.id)
-                            ? styles.checkboxActive
-                            : ""
-                        }`}
-                      >
-                        {selectedOrderItemIds.includes(item.id) && "✓"}
-                      </span>
-
-                      <span className={styles.itemName}>
-                        {item.is_custom
-                          ? (item.custom_name ?? "Кастомная позиция")
-                          : (item.inventory?.name ?? "Инструмент")}
-                      </span>
-
-                      <span className={styles.itemPrice}>
-                        {item.price_at_time} ₽ / день
-                      </span>
-                    </button>
-                  ))}
-                </div>
-                <div className={styles.selectionSummary}>
-                  {selectedItems.length > 0 ? (
-                    <>
-                      <span>
-                        Выбрано:{" "}
-                        <strong>
-                          {selectedItems.length}{" "}
-                          {getInstrumentWord(selectedItems.length)}
-                        </strong>
-                      </span>
-
-                      <span>
-                        <strong>
-                          {selectedItems.reduce(
-                            (sum, item) => sum + item.price_at_time,
-                            0,
-                          )}{" "}
-                          ₽
-                        </strong>{" "}
-                        / день
-                      </span>
-                    </>
-                  ) : (
-                    <span>Выберите инструменты для продления</span>
-                  )}
-                </div>
-              </div>
-
-              <div className={styles.field}>
-                <label className={styles.label}>Количество дней</label>
-
-                <input
-                  className={styles.input}
-                  type="number"
-                  min={1}
-                  value={days}
-                  onChange={(e) => {
-                    const value = Number(e.target.value);
-
-                    setDays(Number.isFinite(value) ? Math.max(1, value) : 1);
-                  }}
-                />
-              </div>
-
-              <div className={styles.amount}>
-                <span className={styles.amountLabel}>Стоимость продления</span>
-
-                <strong className={styles.amountValue}>
-                  {extensionAmount} ₽
-                </strong>
-              </div>
-
-              <div className={styles.actions}>
-                <button
-                  type="button"
-                  className={styles.cancelButton}
-                  onClick={handleClose}
-                  disabled={isCreating}
-                >
-                  Отмена
-                </button>
-
-                <button
-                  type="button"
-                  className={styles.primaryButton}
-                  onClick={handleCreateExtension}
-                  disabled={isCreating || selectedOrderItemIds.length === 0}
-                >
-                  {isCreating
-                    ? "Создание..."
-                    : selectedOrderItemIds.length === 0
-                      ? "Выберите инструмент"
-                      : `Продлить на ${days} ${days === 1 ? "день" : days < 5 ? "дня" : "дней"} · ${extensionAmount.toLocaleString("ru-RU")} ₽`}
-                </button>
-              </div>
-            </div>
-          </div>
-        </Portal>
+        <ExtensionModal
+          items={availableItems}
+          selectedIds={selectedOrderItemIds}
+          days={days}
+          discount={discount}
+          discountValue={discountValue}
+          amount={extensionAmount}
+          total={extensionTotal}
+          isClosing={isClosing}
+          isCreating={isCreating}
+          onToggleItem={handleToggleItem}
+          onToggleAll={handleToggleAll}
+          onDaysChange={setDays}
+          onDiscountChange={setDiscount}
+          onClose={handleClose}
+          onSubmit={handleCreateExtension}
+        />
       )}
 
       {createdExtensions.length > 0 && (

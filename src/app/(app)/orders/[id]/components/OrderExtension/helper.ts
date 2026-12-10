@@ -8,18 +8,15 @@ export const formatExtensionDate = (date: string) => {
   });
 };
 
-export const getInstrumentWord = (count: number) => {
-  if (count % 10 === 1 && count % 100 !== 11) {
-    return "инструмент";
-  }
+export function splitDiscount(amounts: number[], discount: number) {
+  const cents = amounts.map((a) => Math.round(a * 100));
+  let rest = cents.reduce((s, c) => s + c, 0);
+  let left = Math.min(Math.max(Math.round(discount * 100), 0), rest);
 
-  if (
-    count % 10 >= 2 &&
-    count % 10 <= 4 &&
-    (count % 100 < 10 || count % 100 >= 20)
-  ) {
-    return "инструмента";
-  }
-
-  return "инструментов";
-};
+  return cents.map((c) => {
+    const share = rest > 0 ? Math.round((left * c) / rest) : 0;
+    left -= share;
+    rest -= c;
+    return share / 100;
+  });
+}
