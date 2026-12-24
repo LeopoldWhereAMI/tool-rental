@@ -27,7 +27,11 @@ import { upsertPassport } from "@/services/passportService";
 import PriceAdjustmentSection from "./components/PriceAdjustmentSection/PriceAdjustmentSection";
 import styles from "./AddOrderForm.module.css";
 
-export default function AddOrderForm() {
+export default function AddOrderForm({
+  initialClientId,
+}: {
+  initialClientId?: string;
+}) {
   const { inventory, inventoryMap, clients } = useInventoryAndClients();
   const [isPreparingPrint, setIsPreparingPrint] = useState(false);
   const [createdOrderId, setCreatedOrderId] = useState<string | null>(null);
@@ -187,6 +191,7 @@ export default function AddOrderForm() {
                   setValue={setValue}
                   clearErrors={clearErrors}
                   clients={clients}
+                  initialClientId={initialClientId}
                 />
               </div>
 

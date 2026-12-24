@@ -12,6 +12,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
 import { getClientDisplayName } from "@/helpers/clientUtils";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import OrdersHistory from "./components/OrdersHistory/OrdersHistory";
+import EmptyOrders from "./components/EmptyOrders/EmptyOrders";
 import styles from "./page.module.css";
 
 export default function ClientDetailsPage() {
@@ -82,11 +83,24 @@ export default function ClientDetailsPage() {
                 </div>
               </div>
             )}
-            <ActiveOrders orders={activeOrders} />
-            <OrdersHistory
-              orders={historyOrders}
-              clientName={getClientDisplayName(client)}
-            />
+
+            {activeOrders.length + historyOrders.length === 0 ? (
+              <EmptyOrders
+                createHref={
+                  isBlacklisted
+                    ? undefined
+                    : `/orders/add?clientId=${client.id}`
+                }
+              />
+            ) : (
+              <>
+                <ActiveOrders orders={activeOrders} />
+                <OrdersHistory
+                  orders={historyOrders}
+                  clientName={getClientDisplayName(client)}
+                />
+              </>
+            )}
           </div>
 
           <div className={styles.sidebarWrapper}>
