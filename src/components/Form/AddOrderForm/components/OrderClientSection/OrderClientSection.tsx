@@ -12,7 +12,7 @@ import { Phone } from "lucide-react";
 import useFindClient from "./useFindClient";
 import usePickClient from "./usePickClient";
 import { ClientTypeSelector } from "@/components/Form/ClientTypeSelector/ClientTypeSelector";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { findCompanyByInn } from "@/services/dadata";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import { IndividualFields } from "./IndividualFields";
@@ -28,6 +28,7 @@ type OrderClientSectionProps = {
   setValue: UseFormSetValue<OrderInput>;
   clearErrors: UseFormClearErrors<OrderInput>;
   clients: Client[];
+  initialClientId?: string;
 };
 
 export default function OrderClientSection({
@@ -37,6 +38,7 @@ export default function OrderClientSection({
   setValue,
   clearErrors,
   clients,
+  initialClientId,
 }: OrderClientSectionProps) {
   const [isSearching, setIsSearching] = useState(false);
   const [isSwitching, setIsSwitching] = useState(false);
@@ -162,6 +164,19 @@ export default function OrderClientSection({
     setValue,
     clearErrors,
   );
+
+  const isInitialApplied = useRef(false);
+
+  useEffect(() => {
+    if (!initialClientId || isInitialApplied.current) return;
+
+    const client = clients.find((c) => String(c.id) === initialClientId);
+    if (!client) return; // список ещё не загрузился
+
+    isInitialApplied.current = true;
+    setValue("client_type", client.client_type);
+    applyFoundClient(client);
+  }, [initialClientId, clients, applyFoundClient, setValue]);
 
   return (
     <>

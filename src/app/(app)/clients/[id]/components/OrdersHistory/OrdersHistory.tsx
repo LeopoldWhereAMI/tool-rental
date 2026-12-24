@@ -28,21 +28,19 @@ export default function OrdersHistory({
   const { currentPage, setCurrentPage, totalPages, currentItems } =
     usePagination({ items: filteredOrders, itemsPerPage: 5 });
 
-  if (orders.length === 0) {
-    return null;
-  }
-
   return (
     <section className={styles.sectionBlock}>
       <div className={styles.historyHeader}>
         <h2 className={styles.sectionTitle}>
           <History size={20} className={styles.titleIcon} /> История заказов
         </h2>
-        <SearchInput
-          value={searchQuery}
-          setSearch={setSearchQuery}
-          placeholder="Поиск по №..."
-        />
+        {orders.length > 5 && (
+          <SearchInput
+            value={searchQuery}
+            setSearch={setSearchQuery}
+            placeholder="Поиск по №..."
+          />
+        )}
       </div>
 
       <div className={styles.ordersList}>
